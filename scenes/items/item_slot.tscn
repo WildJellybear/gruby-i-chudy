@@ -7,7 +7,10 @@ custom_minimum_size = Vector2(48, 48)
 script = ExtResource("1_mdn4g")
 
 [node name="ItemIcon" type="TextureRect" parent="." unique_id=1278054196]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
