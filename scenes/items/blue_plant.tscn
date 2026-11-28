@@ -7,13 +7,12 @@
 [sub_resource type="Resource" id="Resource_l7sov"]
 script = ExtResource("2_fo53l")
 name = "blue_plant"
-type = "Herb"
 inv_icon = ExtResource("1_3wm6i")
 metadata/_custom_type_script = "uid://clqccleslmqyu"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fgxin"]
-radius = 5.6568546
-height = 19.798992
+radius = 12.020816
+height = 36.769554
 
 [node name="BluePlant" type="Node2D" unique_id=1272857167]
 script = ExtResource("1_l7sov")
@@ -30,4 +29,5 @@ texture = ExtResource("1_3wm6i")
 rotation = 0.7853982
 shape = SubResource("CapsuleShape2D_fgxin")
 
-[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

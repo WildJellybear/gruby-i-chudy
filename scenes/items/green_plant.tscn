@@ -7,13 +7,12 @@
 [sub_resource type="Resource" id="Resource_c4e3w"]
 script = ExtResource("2_fvjdc")
 name = "green_plant"
-type = "Herb"
 inv_icon = ExtResource("3_c4e3w")
 metadata/_custom_type_script = "uid://clqccleslmqyu"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c4e3w"]
-radius = 6.363961
-height = 18.384777
+radius = 11.313709
+height = 32.526917
 
 [node name="GreenPlant" type="Node2D" unique_id=1300049083]
 script = ExtResource("1_kxwii")
@@ -30,4 +29,5 @@ texture = ExtResource("3_c4e3w")
 rotation = 0.7853982
 shape = SubResource("CapsuleShape2D_c4e3w")
 
-[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

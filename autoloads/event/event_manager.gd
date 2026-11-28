@@ -32,3 +32,16 @@ signal start_player_chase(enemy: Enemy)
 ## May be listened to by objects which use the information
 ## on currently chasing enemies
 signal stop_player_chase(enemy: Enemy)
+
+## Emitted by the Inventory autoload when the full inventory UI is opened or closed.
+signal inventory_toggled(is_open: bool)
+
+## Emitted by the Inventory autoload when the player uses an item from the hotbar.
+## Listeners (e.g. Gruby, Chudy) should apply item effects based on item.type and item.effect_value.
+signal item_used(item: InventoryItemData, user: Player)
+
+## Emitted by the Inventory autoload when an item is added to the inventory.
+signal item_picked_up(item: InventoryItemData)
+
+## Emitted by the Inventory autoload when an item is dropped into the world.
+signal item_dropped(item: InventoryItemData)
