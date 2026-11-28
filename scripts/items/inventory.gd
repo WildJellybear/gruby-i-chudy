@@ -1,13 +1,9 @@
-extends Node2D
+extends Control
+
+@onready var backpack_grid: GridContainer = $VBoxContainer/BackpackGrid
+@onready var hotbar_grid: GridContainer = $VBoxContainer/HotbarGrid
+@onready var use_progress_bar: ProgressBar = $VBoxContainer/UseProgressBar
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#Inventory.attach_to_ui(self)
-	Inventory.attach_to_ui.call_deferred(self)
-	#pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	Inventory.attach_to_ui.call_deferred(hotbar_grid, backpack_grid, use_progress_bar)
