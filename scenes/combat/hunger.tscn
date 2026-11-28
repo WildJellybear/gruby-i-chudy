@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://coi333epk7djq"]
+
+[ext_resource type="Script" uid="uid://bcod2klyv8r4p" path="res://scripts/combat/hunger.gd" id="1_6hfmn"]
+
+[node name="Hunger" type="Node2D" unique_id=550516409]
+script = ExtResource("1_6hfmn")
