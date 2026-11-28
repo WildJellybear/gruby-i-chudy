@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://8u35qn0kufk7"]
+
+[ext_resource type="PackedScene" uid="uid://svxxi12vcuf6" path="res://scenes/plant_object/plant_object.tscn" id="1_jcirb"]
+[ext_resource type="Resource" uid="uid://bu8yu3fby236q" path="res://resources/items/blue_plant.tres" id="2_a17kb"]
+[ext_resource type="Texture2D" uid="uid://b2q2bfrnicnuh" path="res://assets/icons/Bush_blue_flowers.png" id="3_gsddn"]
+
+[node name="BluePlantObject" unique_id=1696792690 instance=ExtResource("1_jcirb")]
+item_res = ExtResource("2_a17kb")
+grown_texture = ExtResource("3_gsddn")
+
+[node name="Sprite2D" parent="." index="0" unique_id=479403665]
+texture = ExtResource("3_gsddn")

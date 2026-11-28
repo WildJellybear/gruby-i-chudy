@@ -83,6 +83,20 @@ func add_item(item: InventoryItemData) -> bool:
 			return true
 
 	return false
+	
+	
+func add_item_from_resource(item_res: Item, amount: int = 1) -> int:
+	if item_res == null or amount <= 0:
+		return 0
+
+	var added: int = 0
+	for _i in range(amount):
+		var data := InventoryItemData.new(item_res)
+		if add_item(data):
+			added += 1
+		else:
+			break
+	return added
 
 
 func swap_slots(from_slot: ItemSlot, to_slot: ItemSlot) -> void:

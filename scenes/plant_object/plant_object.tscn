@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://svxxi12vcuf6"]
+
+[ext_resource type="Script" uid="uid://dihfc3x048yei" path="res://scripts/plant_object.gd" id="1_tqq3y"]
+[ext_resource type="Texture2D" uid="uid://nkm5y7gyg13m" path="res://assets/icons/Bush_no_flowers.png" id="2_exjr7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_unt1k"]
+radius = 26.172504
+
+[node name="PlantObject" type="Node2D" unique_id=1696792690]
+script = ExtResource("1_tqq3y")
+harvested_texture = ExtResource("2_exjr7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=479403665]
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=655410313]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=1811669121]
+shape = SubResource("CircleShape2D_unt1k")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=793824933]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=665474984]
+
+[node name="RegrowTimer" type="Timer" parent="." unique_id=157656438]
+one_shot = true
+
+[connection signal="body_entered" from="InteractArea" to="." method="_on_interact_area_body_entered"]
+[connection signal="body_exited" from="InteractArea" to="." method="_on_interact_area_body_exited"]
+[connection signal="timeout" from="RegrowTimer" to="." method="_on_regrow_timer_timeout"]
