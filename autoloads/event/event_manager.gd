@@ -32,3 +32,16 @@ signal start_player_chase(enemy: Enemy)
 ## May be listened to by objects which use the information
 ## on currently chasing enemies
 signal stop_player_chase(enemy: Enemy)
+
+
+## Emitted by the Enemy instance
+## when it's health drops to 0
+##
+## May be listened by game manager to determine e.g. loot drop
+signal enemy_dead(enemy: Enemy)
+
+## Emitted by Player instance
+## when it's health drops to 0
+##
+## Listened by game manager
+signal player_dead(player: Player)

@@ -148,6 +148,10 @@ animations = [{
 radius = 8.0
 height = 28.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fjrip"]
+radius = 13.0
+height = 38.0
+
 [node name="gruby" unique_id=1932053902 instance=ExtResource("1_cukkc")]
 collision_layer = 3
 collision_mask = 3
@@ -156,10 +160,19 @@ script = ExtResource("2_7jhmo")
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1245868877]
 position = Vector2(0, 2)
 sprite_frames = SubResource("SpriteFrames_cukkc")
-animation = &"idle_down"
+animation = &"idle_side"
 
 [node name="CollisionShape2D" parent="HurtBox" parent_id_path=PackedInt32Array(832653491) index="0" unique_id=429369257]
 position = Vector2(0, -11)
 shape = SubResource("CapsuleShape2D_ur1nb")
 
+[node name="HitBox" parent="." index="4" unique_id=896387180]
+position = Vector2(15, -13)
+
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=45731563]
+position = Vector2(-15, 3)
+shape = SubResource("CapsuleShape2D_fjrip")
+disabled = true
+
 [editable path="HurtBox"]
+[editable path="HitBox"]

@@ -3,7 +3,7 @@ class_name Health extends Node2D
 const MAX_HP: int = 100
 var hp: int = MAX_HP
 
-# Emitted when health is depleted
+## Emitted when health is depleted
 signal death()
 
 func take_dmg(dmg: int) -> void:
