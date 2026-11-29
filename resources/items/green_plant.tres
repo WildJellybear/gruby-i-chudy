@@ -7,4 +7,5 @@
 script = ExtResource("1_petyv")
 name = "green_plant"
 inv_icon = ExtResource("1_0mvh7")
+item_path = "res://scenes/items/green_plant.tscn"
 metadata/_custom_type_script = "uid://clqccleslmqyu"

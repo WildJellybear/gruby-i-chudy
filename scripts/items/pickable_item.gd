@@ -2,7 +2,14 @@ extends Node2D
 
 @export var item_res: Item
 
+@onready var sprite: Sprite2D = $Sprite2D
+
 var players_in_range: Array[Player] = []
+
+
+func _ready() -> void:
+	if item_res != null and sprite.texture == null:
+		sprite.texture = item_res.inv_icon
 
 
 func _get_active_player() -> Player:

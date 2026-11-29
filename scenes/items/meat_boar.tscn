@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bcw1hv2bqkwwe"]
+
+[ext_resource type="PackedScene" uid="uid://cy5wnt72no8dx" path="res://scenes/items/pickable_object.tscn" id="1_3m2sn"]
+[ext_resource type="Resource" uid="uid://c21wr74wpnt3q" path="res://resources/items/meat_boar.tres" id="2_larq4"]
+[ext_resource type="Texture2D" uid="uid://cbt2c3qhl5a2f" path="res://assets/icons/meat_boar.png" id="3_qcs47"]
+
+[node name="MeatBoar" unique_id=1272857167 instance=ExtResource("1_3m2sn")]
+item_res = ExtResource("2_larq4")
+
+[node name="Sprite2D" parent="." index="0" unique_id=400675788]
+scale = Vector2(0.003, 0.003)
+texture = ExtResource("3_qcs47")

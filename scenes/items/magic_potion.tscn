@@ -1,23 +1,12 @@
-[gd_scene format=3 uid="uid://gt78m524l7fa"]
+[gd_scene format=3 uid="uid://bm3vt3cbcwj7x"]
 
-[ext_resource type="Script" uid="uid://bb0rnk5rf0ucp" path="res://scripts/items/pickable_item.gd" id="1_hi1rb"]
-[ext_resource type="Resource" uid="uid://bdlxn772c2yis" path="res://resources/items/magic_potion.tres" id="2_hi1rb"]
-[ext_resource type="Texture2D" uid="uid://v3w6l7fjdovy" path="res://assets/icons/magic_potion.png" id="3_0bfr5"]
+[ext_resource type="PackedScene" uid="uid://cy5wnt72no8dx" path="res://scenes/items/pickable_object.tscn" id="1_77kbr"]
+[ext_resource type="Resource" uid="uid://bdlxn772c2yis" path="res://resources/items/magic_potion.tres" id="2_ybh2j"]
+[ext_resource type="Texture2D" uid="uid://v3w6l7fjdovy" path="res://assets/icons/magic_potion.png" id="3_yrgxd"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hi1rb"]
+[node name="MagicPotion" unique_id=1272857167 instance=ExtResource("1_77kbr")]
+item_res = ExtResource("2_ybh2j")
 
-[node name="MagicPotion" type="Node2D" unique_id=259231080]
-script = ExtResource("1_hi1rb")
-item_res = ExtResource("2_hi1rb")
-
-[node name="MagicPotion" type="Sprite2D" parent="." unique_id=1295276097]
-texture = ExtResource("3_0bfr5")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=2029429053]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1889601788]
-rotation = 0.7853982
-shape = SubResource("CapsuleShape2D_hi1rb")
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[node name="Sprite2D" parent="." index="0" unique_id=400675788]
+scale = Vector2(1, 1)
+texture = ExtResource("3_yrgxd")

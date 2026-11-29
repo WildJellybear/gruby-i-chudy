@@ -8,7 +8,6 @@ extends Node2D
 @export var regrow_time: float = 15.0 # 0.0 -> krzak ma nie odrastać
 
 @onready var sprite: Sprite2D = $Sprite2D
-@onready var prompt_label: Label = $PromptLabel
 @onready var regrow_timer: Timer = $RegrowTimer
 
 var is_harvested: bool = false
@@ -18,7 +17,7 @@ var players_in_range: Array[Player] = []
 func _ready() -> void:
 	Events.player_changed.connect(_on_player_changed)
 	_update_visuals()
-	_update_prompt()
+
 
 
 func _get_active_player() -> Player:
@@ -36,19 +35,19 @@ func _is_active_player_in_range() -> bool:
 
 
 func _on_player_changed(_new_player: Player) -> void:
-	_update_prompt()
+	pass
 
 
 func _on_interact_area_body_entered(body: Node2D) -> void:
 	if body is Player and not players_in_range.has(body):
 		players_in_range.append(body)
-		_update_prompt()
+		
 
 
 func _on_interact_area_body_exited(body: Node2D) -> void:
 	if body is Player:
 		players_in_range.erase(body)
-		_update_prompt()
+		
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -70,7 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	is_harvested = true
 	_update_visuals()
-	_update_prompt()
+
 
 	if regrow_time > 0.0:
 		regrow_timer.start(regrow_time)
@@ -96,7 +95,7 @@ func _spawn_overflow_item() -> void:
 func _on_regrow_timer_timeout() -> void:
 	is_harvested = false
 	_update_visuals()
-	_update_prompt()
+
 
 
 func _update_visuals() -> void:
@@ -104,8 +103,3 @@ func _update_visuals() -> void:
 		sprite.texture = harvested_texture
 	else:
 		sprite.texture = grown_texture
-
-
-func _update_prompt() -> void:
-	if prompt_label:
-		prompt_label.visible = not is_harvested and _is_active_player_in_range()

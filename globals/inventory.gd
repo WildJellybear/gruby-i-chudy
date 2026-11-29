@@ -4,7 +4,7 @@ const ITEM_SLOT_SCENE := preload("res://scenes/items/item_slot.tscn")
 const HOTBAR_SIZE: int = 6
 const BACKPACK_ROWS: int = 2
 const TOTAL_SLOTS: int = HOTBAR_SIZE * (1 + BACKPACK_ROWS) # 18 slotów (3 rzędy po 6)
-const CONSUMABLE_TYPES: Array[String] = ["Herb", "Meat", "Mixture"]
+const CONSUMABLE_TYPES: Array[String] = ["Food", "Mixture"]
 const DROP_DISTANCE: float = 18.0
 
 var slots: Array[ItemSlot] = []

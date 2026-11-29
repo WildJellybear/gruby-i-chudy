@@ -1,27 +1,11 @@
-[gd_scene format=3 uid="uid://ci4y5mwv22re6"]
+[gd_scene format=3 uid="uid://dngh2jl0vwtmr"]
 
-[ext_resource type="Script" uid="uid://bb0rnk5rf0ucp" path="res://scripts/items/pickable_item.gd" id="1_kxwii"]
-[ext_resource type="Resource" uid="uid://bdea83ni24aey" path="res://resources/items/green_plant.tres" id="2_fvjdc"]
-[ext_resource type="Texture2D" uid="uid://cwhjxrkx4vf1p" path="res://assets/icons/green_plant.png" id="3_c4e3w"]
+[ext_resource type="PackedScene" uid="uid://cy5wnt72no8dx" path="res://scenes/items/pickable_object.tscn" id="1_3hy4y"]
+[ext_resource type="Resource" uid="uid://bdea83ni24aey" path="res://resources/items/green_plant.tres" id="2_bmtpw"]
+[ext_resource type="Texture2D" uid="uid://cwhjxrkx4vf1p" path="res://assets/icons/green_plant.png" id="3_nc6s2"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c4e3w"]
-radius = 11.313709
-height = 32.526917
+[node name="GreenPlant" unique_id=1272857167 instance=ExtResource("1_3hy4y")]
+item_res = ExtResource("2_bmtpw")
 
-[node name="GreenPlant" type="Node2D" unique_id=1300049083]
-script = ExtResource("1_kxwii")
-item_res = ExtResource("2_fvjdc")
-
-[node name="GreenPlant" type="Sprite2D" parent="." unique_id=1925182090]
-position = Vector2(2.3841858e-07, 0)
-scale = Vector2(0.29090908, 0.3272727)
-texture = ExtResource("3_c4e3w")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1090939119]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=821913082]
-rotation = 0.7853982
-shape = SubResource("CapsuleShape2D_c4e3w")
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[node name="Sprite2D" parent="." index="0" unique_id=400675788]
+texture = ExtResource("3_nc6s2")
