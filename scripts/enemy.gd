@@ -126,8 +126,8 @@ func _on_chase_area_body_exited(body: Node2D) -> void:
 		return
 
 	player = null
-  if player_chase:
-	  player_chase = false
+	if player_chase:
+		player_chase = false
 		Events.stop_player_chase.emit(self)
 
 
