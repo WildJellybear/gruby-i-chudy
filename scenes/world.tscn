@@ -1,8 +1,10 @@
 [gd_scene format=4 uid="uid://cyvmbtucfgbeo"]
 
+[ext_resource type="Script" uid="uid://b78uaa6l8djgh" path="res://scripts/world.gd" id="1_lakw3"]
 [ext_resource type="Texture2D" uid="uid://ddk5yvls678c3" path="res://assets/plains.png" id="1_nnsk1"]
 [ext_resource type="Texture2D" uid="uid://butirh43xryq1" path="res://assets/objects.png" id="2_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://dpo6lwj6y3c4n" path="res://scenes/enemies/soldier.tscn" id="4_qfnet"]
+[ext_resource type="PackedScene" uid="uid://clb06t7m4matc" path="res://scenes/chudy.tscn" id="6_7t5mc"]
 [ext_resource type="PackedScene" uid="uid://mxjek6p3gmwd" path="res://scenes/enemies/boar.tscn" id="6_qfnet"]
 [ext_resource type="PackedScene" uid="uid://38k1cso7ewx1" path="res://scenes/gruby.tscn" id="8_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://dm2gv5n14vcts" path="res://scenes/npcs/trader.tscn" id="8_7r4gi"]
@@ -16,20 +18,6 @@
 [ext_resource type="PackedScene" uid="uid://besxuogxokrl4" path="res://scenes/items/mushroom.tscn" id="14_dss4m"]
 [ext_resource type="PackedScene" uid="uid://bcw1hv2bqkwwe" path="res://scenes/items/meat_boar.tscn" id="15_7t5mc"]
 [ext_resource type="PackedScene" uid="uid://c8tfb5ton6gkb" path="res://scenes/items/big_rock.tscn" id="16_lakw3"]
-
-[sub_resource type="GDScript" id="GDScript_e5uuo"]
-script/source = "extends Node2D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rwgxs"]
 texture = ExtResource("1_nnsk1")
@@ -119,7 +107,7 @@ source_geometry_group_name = &"navigation_geometry"
 agent_radius = 12.0
 
 [node name="world" type="Node2D" unique_id=2060937464]
-script = SubResource("GDScript_e5uuo")
+script = ExtResource("1_lakw3")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1976496549]
 tile_set = SubResource("TileSet_126ht")
@@ -153,10 +141,12 @@ position = Vector2(105, 137)
 [node name="gruby" parent="y-sorted" unique_id=1708005997 instance=ExtResource("8_4mrxx")]
 position = Vector2(28, 71)
 
-[node name="Camera2D" type="Camera2D" parent="y-sorted/gruby" unique_id=1507211015]
-position = Vector2(0, -9)
+[node name="Camera2D" type="Camera2D" parent="y-sorted" unique_id=1507211015]
+position = Vector2(28, 62)
 zoom = Vector2(3, 3)
 position_smoothing_enabled = true
+
+[node name="chudy" parent="y-sorted" unique_id=1932053902 instance=ExtResource("6_7t5mc")]
 
 [node name="Trader" parent="y-sorted" unique_id=230153707 instance=ExtResource("8_7r4gi")]
 
