@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cyvmbtucfgbeo"]
 
 [ext_resource type="Texture2D" uid="uid://ddk5yvls678c3" path="res://assets/plains.png" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://b8dvhb10wr6hd" path="res://scenes/ui/status_hud_debug.tscn" id="2_7r4gi"]
 [ext_resource type="Texture2D" uid="uid://butirh43xryq1" path="res://assets/objects.png" id="2_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://dpo6lwj6y3c4n" path="res://scenes/enemies/soldier.tscn" id="4_qfnet"]
 [ext_resource type="PackedScene" uid="uid://mxjek6p3gmwd" path="res://scenes/enemies/boar.tscn" id="6_qfnet"]
@@ -120,6 +121,8 @@ agent_radius = 12.0
 
 [node name="world" type="Node2D" unique_id=2060937464]
 script = SubResource("GDScript_e5uuo")
+
+[node name="StatusHUDDebug" parent="." unique_id=61299330 instance=ExtResource("2_7r4gi")]
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1976496549]
 tile_set = SubResource("TileSet_126ht")

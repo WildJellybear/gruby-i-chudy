@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b8dvhb10wr6hd"]
+
+[ext_resource type="Script" uid="uid://c5bqu4o1u1rry" path="res://scripts/ui/status_hud_debug.gd" id="1_dbg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/status_hud.tscn" id="2_hud"]
+
+[node name="StatusHUDDebug" type="CanvasLayer" unique_id=1486320203]
+layer = 10
+script = ExtResource("1_dbg")
+
+[node name="StatusHUD" parent="." unique_id=969477977 instance=ExtResource("2_hud")]
+secondary_placement = 1
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1504849762]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 16.0
+offset_right = -16.0
+grow_horizontal = 0
+
+[node name="Buttons" type="VBoxContainer" parent="Panel" unique_id=214926044]
+layout_mode = 2
+
+[node name="Swap" type="Button" parent="Panel/Buttons" unique_id=247272799]
+layout_mode = 2
+text = "Swap character"
+
+[node name="Damage" type="Button" parent="Panel/Buttons" unique_id=1266810061]
+layout_mode = 2
+text = "Damage"
+
+[node name="Heal" type="Button" parent="Panel/Buttons" unique_id=1344076148]
+layout_mode = 2
+text = "Heal"
