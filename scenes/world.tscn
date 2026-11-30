@@ -3,12 +3,19 @@
 [ext_resource type="Texture2D" uid="uid://ddk5yvls678c3" path="res://assets/plains.png" id="1_nnsk1"]
 [ext_resource type="Texture2D" uid="uid://butirh43xryq1" path="res://assets/objects.png" id="2_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://dpo6lwj6y3c4n" path="res://scenes/enemies/soldier.tscn" id="4_qfnet"]
-[ext_resource type="PackedScene" uid="uid://c3e3bpyildsky" path="res://scenes/items/blue_plant.tscn" id="6_i7141"]
 [ext_resource type="PackedScene" uid="uid://mxjek6p3gmwd" path="res://scenes/enemies/boar.tscn" id="6_qfnet"]
-[ext_resource type="PackedScene" uid="uid://ci4y5mwv22re6" path="res://scenes/items/green_plant.tscn" id="7_i7141"]
 [ext_resource type="PackedScene" uid="uid://38k1cso7ewx1" path="res://scenes/gruby.tscn" id="8_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://dm2gv5n14vcts" path="res://scenes/npcs/trader.tscn" id="8_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://4a6j3eymjjpp" path="res://scenes/dialogue_box.tscn" id="9_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://do5j0e0od4osk" path="res://scenes/items/blue_plant.tscn" id="10_q5onr"]
+[ext_resource type="PackedScene" uid="uid://8u35qn0kufk7" path="res://scenes/plant_object/blue_plant_object.tscn" id="11_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://dngh2jl0vwtmr" path="res://scenes/items/green_plant.tscn" id="11_jhx03"]
+[ext_resource type="PackedScene" uid="uid://82xnw8ub42su" path="res://scenes/plant_object/green_plant_object.tscn" id="11_q5onr"]
+[ext_resource type="PackedScene" uid="uid://bm3vt3cbcwj7x" path="res://scenes/items/magic_potion.tscn" id="12_o8fc1"]
+[ext_resource type="PackedScene" uid="uid://di8qgnhts00jg" path="res://scenes/items/sword.tscn" id="13_jhx03"]
+[ext_resource type="PackedScene" uid="uid://besxuogxokrl4" path="res://scenes/items/mushroom.tscn" id="14_dss4m"]
+[ext_resource type="PackedScene" uid="uid://bcw1hv2bqkwwe" path="res://scenes/items/meat_boar.tscn" id="15_7t5mc"]
+[ext_resource type="PackedScene" uid="uid://c8tfb5ton6gkb" path="res://scenes/items/big_rock.tscn" id="16_lakw3"]
 
 [sub_resource type="GDScript" id="GDScript_e5uuo"]
 script/source = "extends Node2D
@@ -143,15 +150,6 @@ position = Vector2(241, 29)
 [node name="Boar" parent="y-sorted" unique_id=1670174903 instance=ExtResource("6_qfnet")]
 position = Vector2(105, 137)
 
-[node name="BluePlant" parent="y-sorted" unique_id=1272857167 instance=ExtResource("6_i7141")]
-position = Vector2(52, 161)
-
-[node name="BluePlant2" parent="y-sorted" unique_id=1422492762 instance=ExtResource("6_i7141")]
-position = Vector2(92, 49)
-
-[node name="BluePlant3" parent="y-sorted" unique_id=961524111 instance=ExtResource("6_i7141")]
-position = Vector2(284, 121)
-
 [node name="gruby" parent="y-sorted" unique_id=1708005997 instance=ExtResource("8_4mrxx")]
 position = Vector2(28, 71)
 
@@ -160,15 +158,36 @@ position = Vector2(0, -9)
 zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 
-[node name="GreenPlant" parent="y-sorted" unique_id=1300049083 instance=ExtResource("7_i7141")]
-position = Vector2(194, 46)
-
-[node name="GreenPlant2" parent="y-sorted" unique_id=1272409290 instance=ExtResource("7_i7141")]
-position = Vector2(135, 154)
-
 [node name="Trader" parent="y-sorted" unique_id=230153707 instance=ExtResource("8_7r4gi")]
 
 [node name="DialogueBox" parent="y-sorted" unique_id=40921944 instance=ExtResource("9_7r4gi")]
+
+[node name="GreenPlantObject" parent="y-sorted" unique_id=1696792690 instance=ExtResource("11_q5onr")]
+position = Vector2(90, 17)
+
+[node name="BluePlantObject" parent="y-sorted" unique_id=1405234243 instance=ExtResource("11_e3hyu")]
+position = Vector2(251, 162)
+
+[node name="BluePlant" parent="y-sorted" unique_id=1272857167 instance=ExtResource("10_q5onr")]
+position = Vector2(204, 26)
+
+[node name="GreenPlant" parent="y-sorted" unique_id=17348897 instance=ExtResource("11_jhx03")]
+position = Vector2(71, 175)
+
+[node name="MagicPotion" parent="y-sorted" unique_id=1805802606 instance=ExtResource("12_o8fc1")]
+position = Vector2(149, 69)
+
+[node name="Sword" parent="y-sorted" unique_id=864437027 instance=ExtResource("13_jhx03")]
+position = Vector2(24, 111)
+
+[node name="Mushroom" parent="y-sorted" unique_id=1066344757 instance=ExtResource("14_dss4m")]
+position = Vector2(40, 28)
+
+[node name="MeatBoar" parent="y-sorted" unique_id=545484568 instance=ExtResource("15_7t5mc")]
+position = Vector2(60, 114)
+
+[node name="BigRock" parent="y-sorted" unique_id=355678665 instance=ExtResource("16_lakw3")]
+position = Vector2(137, 24)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1513418727]
 navigation_polygon = SubResource("NavigationPolygon_xrivr")

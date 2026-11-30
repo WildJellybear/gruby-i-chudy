@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bm3vt3cbcwj7x"]
+
+[ext_resource type="PackedScene" uid="uid://cy5wnt72no8dx" path="res://scenes/items/pickable_object.tscn" id="1_77kbr"]
+[ext_resource type="Resource" uid="uid://bdlxn772c2yis" path="res://resources/items/magic_potion.tres" id="2_ybh2j"]
+[ext_resource type="Texture2D" uid="uid://v3w6l7fjdovy" path="res://assets/icons/magic_potion.png" id="3_yrgxd"]
+
+[node name="MagicPotion" unique_id=1272857167 instance=ExtResource("1_77kbr")]
+item_res = ExtResource("2_ybh2j")
+
+[node name="Sprite2D" parent="." index="0" unique_id=400675788]
+scale = Vector2(1, 1)
+texture = ExtResource("3_yrgxd")

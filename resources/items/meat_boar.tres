@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c21wr74wpnt3q"]
+
+[ext_resource type="Script" uid="uid://clqccleslmqyu" path="res://scripts/items/item.gd" id="1_6dfjc"]
+[ext_resource type="Texture2D" uid="uid://cbt2c3qhl5a2f" path="res://assets/icons/meat_boar.png" id="1_lbog3"]
+
+[resource]
+script = ExtResource("1_6dfjc")
+name = "meat_boar"
+type = "Food"
+inv_icon = ExtResource("1_lbog3")
+item_path = "res://scenes/items/meat_boar.tscn"
+metadata/_custom_type_script = "uid://clqccleslmqyu"
