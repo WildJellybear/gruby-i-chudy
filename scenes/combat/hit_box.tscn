@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://llfutwni40e8"]
+
+[ext_resource type="Script" uid="uid://dldsr01obcp7i" path="res://scripts/combat/hit_box.gd" id="1_dpb8b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_126ht"]
+
+[node name="HitBox" type="Area2D" unique_id=896387180]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_dpb8b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=45731563]
+shape = SubResource("CircleShape2D_126ht")

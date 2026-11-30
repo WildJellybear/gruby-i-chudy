@@ -1,7 +1,10 @@
-[gd_scene format=3 uid="uid://d1hheih2u786h"]
+[gd_scene format=3 uid="uid://osa0f70vf4fg"]
 
 [ext_resource type="Script" uid="uid://bqrgsh0o85ocx" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://b4xhbakauqscj" path="res://assets/sprites/player.png" id="2_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://dqe8h8qsen50a" path="res://scenes/combat/health.tscn" id="3_dqkch"]
+[ext_resource type="PackedScene" uid="uid://ddxxqaw5h62c" path="res://scenes/combat/hurt_box.tscn" id="4_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://llfutwni40e8" path="res://scenes/combat/hit_box.tscn" id="5_qlg0r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qm0ti"]
 atlas = ExtResource("2_qhqgy")
@@ -67,3 +70,18 @@ offset = Vector2(0, -15)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=852284990]
 shape = SubResource("CircleShape2D_k0juu")
+
+[node name="Health" parent="." unique_id=1337372008 instance=ExtResource("3_dqkch")]
+
+[node name="HurtBox" parent="." unique_id=832653491 node_paths=PackedStringArray("health") instance=ExtResource("4_qlg0r")]
+collision_mask = 8
+health = NodePath("../Health")
+
+[node name="HitBox" parent="." unique_id=896387180 instance=ExtResource("5_qlg0r")]
+collision_layer = 4
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1682296653]
+wait_time = 0.5
+
+[connection signal="death" from="Health" to="." method="_on_death"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

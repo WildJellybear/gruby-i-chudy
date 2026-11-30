@@ -126,7 +126,14 @@ func _on_chase_area_body_exited(body: Node2D) -> void:
 		return
 
 	player = null
-
-	if player_chase:
-		player_chase = false
+  if player_chase:
+	  player_chase = false
 		Events.stop_player_chase.emit(self)
+
+
+## Handles death signal from Health component
+## TODO: Probably move handling to game manager
+func _on_death() -> void:
+	print("Enemy died!")
+	Events.enemy_dead.emit(self)
+	self.queue_free()
