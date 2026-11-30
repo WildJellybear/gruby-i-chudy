@@ -49,6 +49,10 @@ animation = &"side_attack"
 [node name="HurtBox" parent="." unique_id=832653491 node_paths=PackedStringArray("health") instance=ExtResource("3_38ino")]
 health = NodePath("../Health")
 
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=181968624]
+path_desired_distance = 2.0
+
 [connection signal="death" from="Health" to="." method="_on_death"]
+
 [connection signal="body_entered" from="ChaseArea" to="." method="_on_chase_area_body_entered"]
 [connection signal="body_exited" from="ChaseArea" to="." method="_on_chase_area_body_exited"]
