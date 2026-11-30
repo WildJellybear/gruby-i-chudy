@@ -8,9 +8,12 @@ extends CharacterBody2D
 
 # Ostatni kierunek patrzenia (przydatny do idle i ataków)
 var facing_direction: Vector2 = Vector2.DOWN
+## Attack indicator
+var is_attacking: bool = false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-
+@onready var hitbox: HitBox = $HitBox
+@onready var attack_timer: Timer = $AttackTimer
 
 # Inicjalizacja postaci
 func _ready() -> void:
@@ -19,6 +22,9 @@ func _ready() -> void:
   # animated_sprite_2d.play("idle")
 	# Game.player = self
 
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("Attack"):
+		begin_attack()
 
 func _physics_process(_delta: float) -> void:
 	player_movement()
@@ -41,6 +47,7 @@ func player_movement() -> void:
 	update_animation()
 	move_and_slide()
 
+############## Animation #############################
 
 # Dobiera animację ruchu lub stania według kierunku
 func update_animation() -> void:
@@ -82,3 +89,24 @@ func play_animation(animation_name: StringName) -> void:
 	)
 	if frames.get_frame_count(animation_name) > 0:
 		animated_sprite_2d.play(animation_name)
+
+
+######### Combat #########
+
+func begin_attack():
+	if is_attacking:
+		return
+	is_attacking = true
+	hitbox.disabled(false)
+	hitbox.collision.debug_color = Color.RED
+	attack_timer.start()
+
+func _on_attack_timer_timeout() -> void:
+	hitbox.disabled(true)
+	hitbox.collision.debug_color = Color(0, 0.6, 0.69, 0.41)
+	is_attacking = false
+
+
+func _on_death() -> void:
+	print("Player died!")
+	Events.player_dead.emit(self)

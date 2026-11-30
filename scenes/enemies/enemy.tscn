@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://dbvl260oavlk2"]
 
 [ext_resource type="Script" uid="uid://yg6o6bt0wlxf" path="res://scripts/enemy.gd" id="1_7p1mj"]
+[ext_resource type="PackedScene" uid="uid://llfutwni40e8" path="res://scenes/combat/hit_box.tscn" id="2_8e3ao"]
+[ext_resource type="PackedScene" uid="uid://dqe8h8qsen50a" path="res://scenes/combat/health.tscn" id="2_fcftc"]
+[ext_resource type="PackedScene" uid="uid://ddxxqaw5h62c" path="res://scenes/combat/hurt_box.tscn" id="3_38ino"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_126ht"]
 
@@ -26,6 +29,8 @@ animations = [{
 motion_mode = 1
 script = ExtResource("1_7p1mj")
 
+[node name="Health" parent="." unique_id=1337372008 instance=ExtResource("2_fcftc")]
+
 [node name="ChaseArea" type="Area2D" parent="." unique_id=734889001]
 collision_layer = 2
 collision_mask = 2
@@ -38,6 +43,16 @@ sprite_frames = SubResource("SpriteFrames_126ht")
 animation = &"side_attack"
 
 [node name="BodyCollision" type="CollisionShape2D" parent="." unique_id=2014239936]
+
+[node name="HitBox" parent="." unique_id=896387180 instance=ExtResource("2_8e3ao")]
+
+[node name="HurtBox" parent="." unique_id=832653491 node_paths=PackedStringArray("health") instance=ExtResource("3_38ino")]
+health = NodePath("../Health")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=181968624]
+path_desired_distance = 2.0
+
+[connection signal="death" from="Health" to="." method="_on_death"]
 
 [connection signal="body_entered" from="ChaseArea" to="." method="_on_chase_area_body_entered"]
 [connection signal="body_exited" from="ChaseArea" to="." method="_on_chase_area_body_exited"]

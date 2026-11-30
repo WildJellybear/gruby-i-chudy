@@ -45,3 +45,21 @@ signal item_picked_up(item: InventoryItemData)
 
 ## Emitted by the Inventory autoload when an item is dropped into the world.
 signal item_dropped(item: InventoryItemData)
+
+## Emitted by the Enemy instance
+## when it's health drops to 0.
+##
+## May be listened by game manager to determine e.g. loot drop
+signal enemy_dead(enemy: Enemy)
+
+## Emitted by Player instance
+## when it's health drops to 0.
+##
+## Listened by game manager (not yet though)
+signal player_dead(player: Player)
+
+## Emitted by Gruby
+## when his hunger reaches maximum level.
+##
+## Lisntened by game manager (not yet though)
+signal gruby_starving(gruby: Player)
