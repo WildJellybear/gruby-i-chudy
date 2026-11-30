@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://36ljtbswcj15"]
+
+[ext_resource type="Script" uid="uid://d1jexf5rt85to" path="res://scripts/ui/status_hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" uid="uid://b8ca125dv2cof" path="res://scenes/ui/stat_gauge.tscn" id="2_gauge"]
+
+[node name="StatusHUD" type="CanvasLayer" unique_id=477390272]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="." unique_id=1722690254]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="HungerGauge" parent="Root" unique_id=2046861533 instance=ExtResource("2_gauge")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 91)
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 91.0
+title = "Hunger"
+diameter = 72.0
+fill_color = Color(0.95, 0.65, 0.2, 1)
+depleted_color = Color(0.4407704, 3.6098065e-08, 0.23034453, 1)
+depleted_text = "Feed!"
+
+[node name="HealthGauge" parent="Root" unique_id=91788981 instance=ExtResource("2_gauge")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 67)
+layout_mode = 0
+offset_right = 52.0
+offset_bottom = 67.0
+title = "Health"
+diameter = 52.0
+depleted_text = "Heal!"

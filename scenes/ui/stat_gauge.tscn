@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b8ca125dv2cof"]
+
+[ext_resource type="Script" uid="uid://gup35nj1t3xc" path="res://scripts/ui/stat_gauge.gd" id="1_gauge"]
+
+[node name="StatGauge" type="Control" unique_id=217906312]
+custom_minimum_size = Vector2(64, 82)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 82.0
+mouse_filter = 2
+script = ExtResource("1_gauge")

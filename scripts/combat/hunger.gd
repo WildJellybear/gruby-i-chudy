@@ -15,6 +15,9 @@ var is_starving: bool = false
 
 ## Emitted when hunger reaches max value
 signal starving()
+## Emitted whenever hunger changes. Same shape as Health.changed, so hunger is
+## reported as "remaining" (MAX_HUNGER - hunger): lower = worse, 0 = starving.
+signal changed(value: float, max_value: float)
 
 ## Responsible for hunger increment over time
 func _process(delta: float) -> void:
@@ -27,6 +30,8 @@ func increase_hunger(value: float) -> void:
 		return
 	var prev: float = hunger
 	hunger = min(MAX_HUNGER, hunger + value)
+	if hunger != prev:
+		emit_current()
 	if hunger == MAX_HUNGER:
 		starving.emit()
 		is_starving = true
@@ -37,6 +42,11 @@ func increase_hunger(value: float) -> void:
 ## Decreases hunger by value. Cannot fall below 0
 func feed(value: float) -> void:
 	hunger = max(0, hunger - value)
+	emit_current()
 	print("Yum! Current hunger: %f" % hunger)
 	if hunger < MAX_HUNGER:
 		is_starving = false
+
+## Re-emits the current value, e.g. so listeners can pick up the initial state.
+func emit_current() -> void:
+	changed.emit(MAX_HUNGER - hunger, MAX_HUNGER)

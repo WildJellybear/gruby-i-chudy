@@ -13,6 +13,8 @@ var follow_target: Player = null
 
 # Prędkość postaci ustawiana osobno w Inspektorze
 @export var speed: float = 100.0
+## If set, this character becomes the active one (Game.player) on start.
+@export var start_active: bool = false
 
 # Ostatni kierunek patrzenia (przydatny do idle i ataków)
 var facing_direction: Vector2 = Vector2.DOWN
@@ -27,8 +29,11 @@ var is_attacking: bool = false
 func _ready() -> void:
 	add_to_group("playable_characters")
 	update_animation()
-  # animated_sprite_2d.play("idle")
-	# Game.player = self
+	var vital = get_vital_stat()
+	vital.changed.connect(_on_vital_changed)
+	vital.emit_current.call_deferred() # let listeners that are ready later get the initial value
+	if start_active:
+		Game.player = self
 
 func _process(_delta: float) -> void:
 	if is_active and Input.is_action_just_pressed("Attack"):
@@ -118,6 +123,13 @@ func _on_attack_timer_timeout() -> void:
 	hitbox.collision.debug_color = Color(0, 0.6, 0.69, 0.41)
 	is_attacking = false
 
+
+## Stat shown as this character's "health" (Health or Hunger). Override in subclasses.
+func get_vital_stat() -> Node:
+	return $Health
+
+func _on_vital_changed(value: float, max_value: float) -> void:
+	Events.player_health_changed.emit(self, value, max_value)
 
 func _on_death() -> void:
 	print("Player died!")
