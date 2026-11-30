@@ -3,6 +3,14 @@ class_name Player
 extends CharacterBody2D
 # class_name Player
 
+# Czy dana postac jest aktywna?
+var is_active: bool = false
+
+# Character following
+var follow_target: Player = null
+
+@export var follow_distance: float = 40.0
+
 # Prędkość postaci ustawiana osobno w Inspektorze
 @export var speed: float = 100.0
 
@@ -22,12 +30,17 @@ func _ready() -> void:
   # animated_sprite_2d.play("idle")
 	# Game.player = self
 
-func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("Attack"):
+func _process(_delta: float) -> void:
+	if is_active and Input.is_action_just_pressed("Attack"):
 		begin_attack()
 
+
 func _physics_process(_delta: float) -> void:
-	player_movement()
+	if is_active:
+		player_movement()
+	else:
+		pass
+		# follow_active_character()
 
 
 # Obsługa ruchu i zapamiętywanie kierunku
@@ -110,3 +123,26 @@ func _on_attack_timer_timeout() -> void:
 func _on_death() -> void:
 	print("Player died!")
 	Events.player_dead.emit(self)
+
+func follow_active_character() -> void:
+	if follow_target == null:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+
+	var distance = global_position.distance_to(
+		follow_target.global_position
+	)
+
+	if distance > follow_distance:
+		var direction = global_position.direction_to(
+			follow_target.global_position
+		)
+
+		velocity = direction * speed
+		facing_direction = direction
+	else:
+		velocity = Vector2.ZERO
+
+	update_animation()
+	move_and_slide()
