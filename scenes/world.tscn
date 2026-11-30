@@ -155,6 +155,7 @@ position = Vector2(105, 137)
 
 [node name="gruby" parent="y-sorted" unique_id=1708005997 instance=ExtResource("8_4mrxx")]
 position = Vector2(28, 71)
+start_active = true
 
 [node name="Camera2D" type="Camera2D" parent="y-sorted/gruby" unique_id=1507211015]
 position = Vector2(0, -9)

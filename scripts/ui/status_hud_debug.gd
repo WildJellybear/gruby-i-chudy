@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Quick manual test for StatusHUD. Run this scene directly (F6).
-## Damage / Heal affect the active character's stat.
+## Damage / Heal affect the active character's stat (Game.player), or the gauge if none.
 
 @export var step: float = 10.0
 
@@ -19,6 +19,21 @@ func _on_swap() -> void:
 	hud.set_active_character(other)
 
 
+## Positive amount heals/feeds, negative damages/starves the active character.
 func _change(amount: float) -> void:
-	var gauge := hud.get_gauge(hud.active_character)
-	gauge.value += amount
+	var p := Game.player
+	if p == null:
+		var gauge := hud.get_gauge(hud.active_character)
+		gauge.value += amount
+		return
+	var stat := p.get_vital_stat()
+	if stat is Hunger:
+		if amount > 0.0:
+			stat.feed(amount)
+		else:
+			stat.increase_hunger(-amount)
+	elif stat is Health:
+		if amount > 0.0:
+			stat.heal(int(amount))
+		else:
+			stat.take_dmg(int(-amount))

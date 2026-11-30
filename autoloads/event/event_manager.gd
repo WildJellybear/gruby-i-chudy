@@ -63,3 +63,10 @@ signal player_dead(player: Player)
 ##
 ## Lisntened by game manager (not yet though)
 signal gruby_starving(gruby: Player)
+
+## Emitted by Player instance
+## when its vital stat changes (Health for Chudy, Hunger for Gruby).
+## Value is "health-like": lower is worse, 0 means depleted.
+##
+## Listened by StatusHUD
+signal player_health_changed(player: Player, value: float, max_value: float)

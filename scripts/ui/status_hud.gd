@@ -35,6 +35,10 @@ var _layout_tween: Tween
 
 func _ready() -> void:
 	_layout(false)
+	Events.player_changed.connect(_on_player_changed)
+	Events.player_health_changed.connect(_on_player_health_changed)
+	if Game.player != null:
+		_on_player_changed(Game.player)
 
 
 func set_active_character(c: Character, animate: bool = true) -> void:
@@ -47,15 +51,18 @@ func get_gauge(c: Character) -> StatGauge:
 	return health_gauge if c == Character.CHUDY else hunger_gauge
 
 
-func set_health(value: float, max_value: float = -1.0) -> void:
-	_set_gauge(health_gauge, value, max_value)
+## Which HUD slot a player character belongs to. Gruby is the one whose "health" is hunger.
+func character_of(p: Player) -> Character:
+	return Character.GRUBY if p.get_vital_stat() is Hunger else Character.CHUDY
 
 
-func set_hunger(value: float, max_value: float = -1.0) -> void:
-	_set_gauge(hunger_gauge, value, max_value)
+func _on_player_changed(p: Player) -> void:
+	if p != null:
+		set_active_character(character_of(p))
 
 
-func _set_gauge(gauge: StatGauge, value: float, max_value: float) -> void:
+func _on_player_health_changed(p: Player, value: float, max_value: float) -> void:
+	var gauge := get_gauge(character_of(p))
 	if max_value > 0.0:
 		gauge.max_value = max_value
 	gauge.value = value

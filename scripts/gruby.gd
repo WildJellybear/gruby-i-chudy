@@ -4,6 +4,10 @@ extends Player
 
 const HUNGER_PER_ATTACK: float = 10
 
+## For Gruby, hunger is his "health"
+func get_vital_stat() -> Node:
+	return $Health #TODO: replace with $Hunger
+
 ## Manages Gruby attack
 ## overrides Player begin_attack()
 func begin_attack() -> void:
