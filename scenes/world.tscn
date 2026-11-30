@@ -108,7 +108,6 @@ agent_radius = 12.0
 
 [node name="world" type="Node2D" unique_id=2060937464]
 script = ExtResource("1_lakw3")
-camera_smoothing = null
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1976496549]
 tile_set = SubResource("TileSet_126ht")

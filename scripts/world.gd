@@ -10,10 +10,6 @@ var active_character: Player
 @export var camera_smoothing: float = 5.0
 
 func _ready() -> void:
-	print("Gruby: ", gruby)
-	print("Chudy: ", chudy)
-	print("Camera: ", camera)
-	
 	camera.global_position = gruby.global_position
 	set_active_character(gruby)
 	

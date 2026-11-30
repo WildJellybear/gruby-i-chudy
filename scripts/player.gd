@@ -9,7 +9,7 @@ var is_active: bool = false
 # Character following
 var follow_target: Player = null
 
-@export var follow_distance: float = 40.0
+@export var follow_distance: float = 80.0
 
 # Prędkość postaci ustawiana osobno w Inspektorze
 @export var speed: float = 100.0
@@ -39,8 +39,7 @@ func _physics_process(_delta: float) -> void:
 	if is_active:
 		player_movement()
 	else:
-		pass
-		# follow_active_character()
+		follow_active_character()
 
 
 # Obsługa ruchu i zapamiętywanie kierunku
