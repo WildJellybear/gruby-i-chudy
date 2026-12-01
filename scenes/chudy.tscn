@@ -16,18 +16,6 @@ region = Rect2(0, 0, 32, 32)
 atlas = ExtResource("2_ssis7")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x2wlo"]
-atlas = ExtResource("2_ssis7")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_61cwd"]
-atlas = ExtResource("2_ssis7")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w77u7"]
-atlas = ExtResource("2_ssis7")
-region = Rect2(64, 0, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_vrih6"]
 atlas = ExtResource("2_ssis7")
 region = Rect2(96, 0, 32, 32)
@@ -96,18 +84,6 @@ region = Rect2(128, 0, 32, 32)
 atlas = ExtResource("2_ssis7")
 region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ibpwk"]
-atlas = ExtResource("2_ssis7")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2b3r8"]
-atlas = ExtResource("2_ssis7")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bm1lh"]
-atlas = ExtResource("2_ssis7")
-region = Rect2(0, 0, 32, 32)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_bwka5"]
 animations = [{
 "frames": [{
@@ -136,15 +112,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_x2wlo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_61cwd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w77u7")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_vrih6")
 }, {
 "duration": 1.0,
@@ -164,7 +131,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_down",
-"speed": 5.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -184,7 +151,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_side",
-"speed": 5.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -204,19 +171,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0ltia")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ibpwk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2b3r8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bm1lh")
 }],
 "loop": 1,
 "name": &"walk_up",
-"speed": 5.0
+"speed": 12.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4kxuq"]
@@ -227,11 +185,12 @@ height = 28.0
 radius = 13.0
 height = 38.0
 
-[node name="player" unique_id=1932053902 instance=ExtResource("1_bwka5")]
+[node name="chudy" unique_id=1932053902 instance=ExtResource("1_bwka5")]
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1245868877]
 sprite_frames = SubResource("SpriteFrames_bwka5")
-animation = &"walk_up"
+animation = &"walk_down"
+frame_progress = 0.5011789
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="HurtBox" parent_id_path=PackedInt32Array(832653491) index="1" unique_id=334724999]
 shape = SubResource("CapsuleShape2D_4kxuq")
