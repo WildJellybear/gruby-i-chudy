@@ -17,8 +17,10 @@ var active_character: Player
 @export var camera_smoothing: float = 5.0
 
 
-## Initializes the camera and selects Gruby as the starting character.
+## Initializes the camera, connects death events and selects the starting character.
 func _ready() -> void:
+	Events.player_dead.connect(_on_player_dead)
+
 	camera.global_position = gruby.global_position
 	set_active_character(gruby)
 
@@ -37,7 +39,7 @@ func _input(event: InputEvent) -> void:
 		switch_character()
 
 
-## Switches control between Gruby and Chudy.
+## Attempts to switch control to the other character.
 func switch_character() -> void:
 	if active_character == gruby:
 		set_active_character(chudy)
@@ -45,17 +47,30 @@ func switch_character() -> void:
 		set_active_character(gruby)
 
 
-## Updates character control, follow targets and the global active player reference.
+## Selects a living character and updates control, follow targets and the global player.
 func set_active_character(character: Player) -> void:
+	# Dead characters cannot become active.
+	if not is_instance_valid(character):
+		return
+
+	if not character.can_be_selected():
+		return
+
 	active_character = character
 
-	# Enable direct player control only for the selected character.
 	gruby.is_active = (active_character == gruby)
 	chudy.is_active = (active_character == chudy)
 
-	# Make the inactive character follow the active one.
+	# The inactive character follows the active one.
 	gruby.follow_target = active_character if gruby != active_character else null
 	chudy.follow_target = active_character if chudy != active_character else null
 
-	# Synchronize the global player reference with the selected character.
 	Game.player = active_character
+
+
+## Transfers control to the surviving character when the active character dies.
+func _on_player_dead(character: Player) -> void:
+	if character != active_character:
+		return
+
+	switch_character()
