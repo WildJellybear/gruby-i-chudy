@@ -190,22 +190,14 @@ animations = [{
 "speed": 12.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4kxuq"]
-radius = 8.0
-height = 28.0
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mti6b"]
-radius = 13.0
-height = 38.0
-
 [node name="chudy" unique_id=1932053902 instance=ExtResource("1_bwka5")]
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1245868877]
 sprite_frames = SubResource("SpriteFrames_bwka5")
 animation = &"defeated"
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="HurtBox" parent_id_path=PackedInt32Array(832653491) index="1" unique_id=334724999]
-shape = SubResource("CapsuleShape2D_4kxuq")
+[node name="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(896387180) index="0" unique_id=45731563]
+disabled = true
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(896387180) index="1" unique_id=1994788616]
-shape = SubResource("CapsuleShape2D_mti6b")
+[editable path="HurtBox"]
+[editable path="HitBox"]
