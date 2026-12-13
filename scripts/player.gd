@@ -182,10 +182,15 @@ func _on_death() -> void:
 
 	set_defeat_state(DefeatState.DEAD)
 
-	# Prevent further damage and remove the defeated character as an enemy target.
+	# Prevent further damage.
 	$HurtBox.set_deferred("monitoring", false)
+
+	# Remove the dead character from player-related groups.
+	if is_in_group("player"):
+		remove_from_group("player")
+
 	if is_in_group("playable_characters"):
-		remove_from_group("playable_characters");
+		remove_from_group("playable_characters")
 
 	print("Player died!")
 	Events.player_dead.emit(self)

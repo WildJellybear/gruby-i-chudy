@@ -174,7 +174,7 @@ script = ExtResource("2_7jhmo")
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1245868877]
 position = Vector2(0, 2)
 sprite_frames = SubResource("SpriteFrames_cukkc")
-animation = &"defeated"
+animation = &"idle_down"
 
 [node name="CollisionShape2D" parent="HurtBox" parent_id_path=PackedInt32Array(832653491) index="0" unique_id=429369257]
 position = Vector2(0, -11)

@@ -194,7 +194,7 @@ animations = [{
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1245868877]
 sprite_frames = SubResource("SpriteFrames_bwka5")
-animation = &"defeated"
+animation = &"idle_down"
 
 [node name="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(896387180) index="0" unique_id=45731563]
 disabled = true
