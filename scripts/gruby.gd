@@ -1,20 +1,25 @@
+
 extends Player
 
+## Hunger component used as Gruby's primary vital stat.
 @onready var hunger: Hunger = $Hunger
 
-const HUNGER_PER_ATTACK: float = 10
+## Amount of hunger consumed by a single attack.
+const HUNGER_PER_ATTACK: float = 10.0
 
-## For Gruby, hunger is his "health"
+
+## Returns Hunger instead of Health as Gruby's primary vital stat.
 func get_vital_stat() -> Node:
-	return $Health #TODO: replace with $Hunger
+	return $Hunger
 
-## Manages Gruby attack
-## overrides Player begin_attack()
+
+## Executes the inherited attack logic and consumes hunger.
 func begin_attack() -> void:
 	super.begin_attack()
-	hunger.increase_hunger(HUNGER_PER_ATTACK)
+	hunger.decrease_hunger(HUNGER_PER_ATTACK)
 
-## Handles hunger reaching maximum
+
+## Notifies other systems when Gruby's hunger reaches zero.
 func _on_starving() -> void:
 	Events.gruby_starving.emit(self)
 	print("I'M HUNGRY!!!")

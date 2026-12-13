@@ -1,52 +1,76 @@
-class_name Hunger extends Node2D
-# Class representing hunger mechanic
-# Full hunger means character is starving, 0 - is fed
+class_name Hunger
+extends Node2D
 
-const MAX_HUNGER: float = 100
+## Maximum amount of the hunger resource.
+const MAX_HUNGER: float = 100.0
 
-var hunger: float = 0
-## If set to true, hunger will increase over time even without taking action
+## Current hunger resource (100 = fully fed, 0 = starving).
+var hunger: float = MAX_HUNGER
+
+## Determines whether hunger decreases passively over time.
 @export var idle_starving: bool = true
-## Starving speed per second
-## tells how fast hunger increases over time
-@export var starving_speed: float = 1
-## Starving indicator, to avoid doing actions while hunger is at maximum
+
+## Amount of hunger lost per second.
+@export var starving_speed: float = 1.0
+
+## Indicates whether the character has depleted its hunger resource.
 var is_starving: bool = false
 
-## Emitted when hunger reaches max value
+## Emitted when hunger reaches zero.
 signal starving()
-## Emitted whenever hunger changes. Same shape as Health.changed, so hunger is
-## reported as "remaining" (MAX_HUNGER - hunger): lower = worse, 0 = starving.
+
+## Emitted when the current hunger value changes.
 signal changed(value: float, max_value: float)
 
-## Responsible for hunger increment over time
+
+## Gradually decreases hunger when passive hunger depletion is enabled.
 func _process(delta: float) -> void:
 	if idle_starving:
-		increase_hunger(delta * starving_speed)
+		decrease_hunger(delta * starving_speed)
 
-## Increases hunger by value. Cannot exceed MAX_HUMGER
-func increase_hunger(value: float) -> void:
-	if is_starving:
+
+## Decreases the hunger resource and triggers starvation when it reaches zero.
+func decrease_hunger(value: float) -> void:
+	# Ignore invalid values and prevent further depletion during starvation.
+	if value <= 0.0 or is_starving:
 		return
-	var prev: float = hunger
-	hunger = min(MAX_HUNGER, hunger + value)
-	if hunger != prev:
-		emit_current()
-	if hunger == MAX_HUNGER:
-		starving.emit()
+
+	var previous: float = hunger
+
+	# Prevent hunger from dropping below zero.
+	hunger = maxf(0.0, hunger - value)
+
+	# Avoid emitting a signal if the value has not changed.
+	if hunger == previous:
+		return
+
+	changed.emit(hunger, MAX_HUNGER)
+
+	# Trigger starvation only once when hunger reaches zero.
+	if hunger <= 0.0:
 		is_starving = true
-	
-	if int(hunger / 10.) > int(prev / 10.): # to avoid spam in output, logs when tens change
-		print("Hunger increased! Current hunger: %f" % hunger)
+		starving.emit()
 
-## Decreases hunger by value. Cannot fall below 0
+
+## Restores the hunger resource and allows recovery from starvation.
 func feed(value: float) -> void:
-	hunger = max(0, hunger - value)
-	emit_current()
-	print("Yum! Current hunger: %f" % hunger)
-	if hunger < MAX_HUNGER:
-		is_starving = false
+	# Feeding must restore a positive amount of hunger.
+	if value <= 0.0:
+		return
 
-## Re-emits the current value, e.g. so listeners can pick up the initial state.
+	var previous: float = hunger
+
+	# Prevent hunger from exceeding its maximum value.
+	hunger = minf(MAX_HUNGER, hunger + value)
+
+	if hunger == previous:
+		return
+
+	# Restoring hunger removes the starvation state.
+	is_starving = false
+	changed.emit(hunger, MAX_HUNGER)
+
+
+## Emits the current hunger value to synchronize connected systems, such as the HUD.
 func emit_current() -> void:
-	changed.emit(MAX_HUNGER - hunger, MAX_HUNGER)
+	changed.emit(hunger, MAX_HUNGER)
