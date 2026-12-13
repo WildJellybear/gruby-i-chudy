@@ -97,10 +97,9 @@ func player_movement() -> void:
 
 ## Selects an animation based on the defeat state, movement and direction.
 func update_animation() -> void:
-	# Temporarily use idle_down until dedicated defeat animations are available.
 	if not can_act():
 		animated_sprite_2d.flip_h = false
-		play_animation("idle_down")
+		play_animation("defeated")
 		return
 
 	var is_moving: bool = velocity != Vector2.ZERO
