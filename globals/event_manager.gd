@@ -70,3 +70,10 @@ signal gruby_starving(gruby: Player)
 ##
 ## Listened by StatusHUD
 signal player_health_changed(player: Player, value: float, max_value: float)
+
+## Emitted by the Game autoload
+## when the SceneTree becomes paused or unpaused.
+##
+## May be listened to by objects which react to the game being paused
+## (e.g. music, animations).
+signal pause_changed(is_paused: bool)
