@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://doq4ok5dj7lrj"]
+
+[ext_resource type="Script" uid="uid://cdoocrqxe2fy4" path="res://scripts/passage/passage.gd" id="1_2uu0w"]
+[ext_resource type="PackedScene" uid="uid://b2lhj50piuq3e" path="res://scenes/passage/passage_end.tscn" id="2_2ud7x"]
+
+[node name="Passage" type="Node2D" unique_id=443045235]
+script = ExtResource("1_2uu0w")
+
+[node name="Entrance" parent="." unique_id=1335410972 instance=ExtResource("2_2ud7x")]
+
+[node name="Exit" parent="." unique_id=1846423000 instance=ExtResource("2_2ud7x")]
+
+[connection signal="used" from="Entrance" to="." method="_travel"]
+[connection signal="used" from="Exit" to="." method="_travel"]
