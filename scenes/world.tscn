@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bcw1hv2bqkwwe" path="res://scenes/items/meat_boar.tscn" id="15_7t5mc"]
 [ext_resource type="PackedScene" uid="uid://c8tfb5ton6gkb" path="res://scenes/items/big_rock.tscn" id="16_lakw3"]
 [ext_resource type="PackedScene" uid="uid://doq4ok5dj7lrj" path="res://scenes/map_objects/passage/passage.tscn" id="20_7iits"]
-[ext_resource type="PackedScene" uid="uid://dxqas1v8bqr0x" path="res://scenes/map_objects/obstackle.tscn" id="20_oo54l"]
+[ext_resource type="PackedScene" uid="uid://dxqas1v8bqr0x" path="res://scenes/map_objects/obstacle.tscn" id="20_oo54l"]
 [ext_resource type="Script" uid="uid://d20dhvpi56cbb" path="res://scripts/map_objects/passage/test_transition.gd" id="21_7iits"]
 [ext_resource type="PackedScene" uid="uid://c5x44rl0gnqf" path="res://scenes/map_objects/empowered_obstacle.tscn" id="21_kpybi"]
 
