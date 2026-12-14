@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hwg6vu7gclil"]
 
-[ext_resource type="Script" uid="uid://clbesv2cyayky" path="res://autoloads/flag/flag_manager.gd" id="1_wera8"]
+[ext_resource type="Script" uid="uid://clbesv2cyayky" path="res://globals/flag_manager.gd" id="1_wera8"]
 [ext_resource type="Script" uid="uid://dtwkavbt68hvq" path="res://resources/Flag.gd" id="2_pbgjl"]
 [ext_resource type="Resource" uid="uid://bqmcv4y1btqrj" path="res://resources/flags/example_flag.tres" id="3_n1p75"]
 
