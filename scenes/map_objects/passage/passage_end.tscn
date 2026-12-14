@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2lhj50piuq3e"]
 
-[ext_resource type="Script" uid="uid://bp4s14q1ospi3" path="res://scripts/passage/passage_end.gd" id="1_c2x64"]
+[ext_resource type="Script" uid="uid://bp4s14q1ospi3" path="res://scripts/map_objects/passage/passage_end.gd" id="1_c2x64"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_126ht"]
 
