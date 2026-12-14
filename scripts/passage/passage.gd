@@ -36,7 +36,7 @@ func _travel(from: PassageEnd, player: Player) -> void:
 
 	if transition:
 		await transition.depart(player, from.arrival.global_position)
-	player.global_position = from.arrival.global_position
+	player.global_position = to.arrival.global_position
 	if transition:
 		await transition.arrive(player, to.arrival.global_position)
 

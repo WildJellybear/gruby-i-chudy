@@ -24,6 +24,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if not allowed_players.has(body):
 		return
+	print("hello")
 	players_in.append(body)
 	set_process_unhandled_input(true)
 

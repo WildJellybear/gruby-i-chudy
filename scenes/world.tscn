@@ -68,6 +68,7 @@ texture = ExtResource("1_nnsk1")
 0:7/0 = 0
 1:7/0 = 0
 2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 3:7/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4wyf3"]
@@ -120,6 +121,7 @@ script = ExtResource("1_lakw3")
 [node name="TileMap" type="TileMap" parent="." unique_id=1976496549]
 tile_set = SubResource("TileSet_126ht")
 format = 2
+layer_0/tile_data = PackedInt32Array(1048589, 131072, 7, 983053, 131072, 7, 917517, 131072, 7, 851981, 131072, 7, 851982, 131072, 7, 851983, 131072, 7, 851984, 131072, 7, 851985, 131072, 7, 851986, 131072, 7, 851987, 131072, 7, 851988, 131072, 7, 917524, 131072, 7, 983060, 131072, 7, 1048596, 131072, 7, 1114132, 131072, 7, 1114131, 131072, 7, 1114130, 131072, 7, 1114129, 131072, 7, 1114128, 131072, 7, 1114127, 131072, 7, 1114126, 131072, 7, 1114125, 131072, 7)
 
 [node name="cliff" type="TileMapLayer" parent="TileMap" unique_id=1374941773 groups=["navigation_geometry"]]
 use_parent_material = true
@@ -188,23 +190,53 @@ position = Vector2(60, 114)
 [node name="BigRock" parent="y-sorted" unique_id=355678665 instance=ExtResource("16_lakw3")]
 position = Vector2(137, 24)
 
-[node name="Passage" parent="y-sorted" unique_id=443045235 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("20_7iits")]
-position = Vector2(216, 168)
-transition = NodePath("TestTransition")
-allowed_players = [NodePath("../gruby"), NodePath("../chudy")]
-
-[node name="Arrival" parent="y-sorted/Passage/Entrance" parent_id_path=PackedInt32Array(443045235, 1335410972) index="0" unique_id=2108988927]
-position = Vector2(69, 1)
-
-[node name="DetectionArea" parent="y-sorted/Passage/Exit" parent_id_path=PackedInt32Array(443045235, 1846423000) index="1" unique_id=1228401338]
-position = Vector2(68, 11)
-
-[node name="TestTransition" type="Node" parent="y-sorted/Passage" unique_id=117632923]
-script = ExtResource("21_7iits")
-
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1513418727]
 navigation_polygon = SubResource("NavigationPolygon_xrivr")
 
-[editable path="y-sorted/Passage"]
-[editable path="y-sorted/Passage/Entrance"]
-[editable path="y-sorted/Passage/Exit"]
+[node name="ChudyPassage" parent="." unique_id=443045235 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("20_7iits")]
+position = Vector2(359, 235)
+transition = NodePath("../GrubyPassage/TestTransition")
+allowed_players = [NodePath("../y-sorted/chudy")]
+
+[node name="Exit" parent="ChudyPassage" index="1" unique_id=1846423000]
+position = Vector2(-56, 3)
+
+[node name="Arrival" parent="ChudyPassage/Exit" index="0" unique_id=2108988927]
+position = Vector2(0, 24)
+
+[node name="Passage" parent="." unique_id=1582379660 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("20_7iits")]
+position = Vector2(269, 194)
+transition = NodePath("../GrubyPassage/TestTransition")
+allowed_players = [NodePath("../y-sorted/chudy"), NodePath("../y-sorted/gruby")]
+
+[node name="Entrance" parent="Passage" index="0" unique_id=1335410972]
+position = Vector2(20, -9)
+
+[node name="DetectionArea" parent="Passage/Entrance" index="1" unique_id=1228401338]
+debug_color = Color(0.94907826, 0.18084496, 0.36754295, 0.41960785)
+
+[node name="Exit" parent="Passage" index="1" unique_id=1846423000]
+position = Vector2(3, 47)
+
+[node name="DetectionArea" parent="Passage/Exit" index="1" unique_id=1228401338]
+debug_color = Color(0.9472428, 0.18907836, 0.35732138, 0.41960785)
+
+[node name="GrubyPassage" parent="." unique_id=1635469661 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("20_7iits")]
+position = Vector2(214, 172)
+transition = NodePath("TestTransition")
+allowed_players = [NodePath("../y-sorted/gruby")]
+
+[node name="Exit" parent="GrubyPassage" index="1" unique_id=1846423000]
+position = Vector2(26, 86)
+
+[node name="TestTransition" type="Node" parent="GrubyPassage" unique_id=117632923]
+script = ExtResource("21_7iits")
+
+[editable path="ChudyPassage"]
+[editable path="ChudyPassage/Exit"]
+[editable path="Passage"]
+[editable path="Passage/Entrance"]
+[editable path="Passage/Exit"]
+[editable path="GrubyPassage"]
+[editable path="GrubyPassage/Entrance"]
+[editable path="GrubyPassage/Exit"]
