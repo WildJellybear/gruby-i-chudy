@@ -20,6 +20,10 @@ var active_character: Player
 ## Initializes the camera, connects death events and selects the starting character.
 func _ready() -> void:
 	Events.player_dead.connect(_on_player_dead)
+	
+	# Prevent companions from physically blocking each other.
+	gruby.add_collision_exception_with(chudy)
+	chudy.add_collision_exception_with(gruby)
 
 	camera.global_position = gruby.global_position
 	set_active_character(gruby)
