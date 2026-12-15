@@ -31,8 +31,9 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if not allowed_players.has(body):
 		return
-	players_in.append(body)
-	set_process_unhandled_input(false)
+
+	players_in.erase(body)
+	set_process_unhandled_input(not players_in.is_empty())
 
 ## On "Interact" input emits "used" signal for all allowed players within area
 func _unhandled_input(event: InputEvent) -> void:

@@ -53,4 +53,7 @@ func _change(amount: float) -> void:
 			stat.take_dmg(int(-amount))
 
 func _drink_potion() -> void:
+	if not is_instance_valid(Game.player):
+		return
+
 	Game.player.apply_magic_potion()
