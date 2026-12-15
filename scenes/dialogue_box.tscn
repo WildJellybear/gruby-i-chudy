@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://0hfqnad0ajcs" path="res://scripts/dialogue_box.gd" id="1_rc1id"]
 
 [node name="DialogueBox" type="CanvasLayer" unique_id=40921944 groups=["dialogue_box"]]
+process_mode = 3
 script = ExtResource("1_rc1id")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1388273719]

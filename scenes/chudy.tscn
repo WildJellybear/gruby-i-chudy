@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://clb06t7m4matc"]
 
 [ext_resource type="PackedScene" uid="uid://osa0f70vf4fg" path="res://scenes/player.tscn" id="1_bwka5"]
+[ext_resource type="Texture2D" uid="uid://bbitqfdnalsw0" path="res://assets/sprites/chudy/chudy_dead.png" id="2_53tj8"]
 [ext_resource type="Texture2D" uid="uid://bt47jsq4xyw6g" path="res://assets/sprites/chudy/chudy_t.png" id="2_ssis7"]
 [ext_resource type="Texture2D" uid="uid://km6kk661qxy7" path="res://assets/sprites/chudy/chudy_move_side.png" id="3_53tj8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2wlo"]
+atlas = ExtResource("2_53tj8")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8yij5"]
 atlas = ExtResource("2_ssis7")
@@ -86,6 +91,14 @@ region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bwka5"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2wlo")
+}],
+"loop": 1,
+"name": &"defeated",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8yij5")
@@ -184,10 +197,14 @@ radius = 5.0
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1245868877]
 sprite_frames = SubResource("SpriteFrames_bwka5")
-animation = &"idle_up"
+animation = &"idle_down"
 
 [node name="CollisionShape2D" parent="HurtBox" parent_id_path=PackedInt32Array(832653491) index="0" unique_id=429369257]
 shape = SubResource("CircleShape2D_ssis7")
 
+[node name="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(896387180) index="0" unique_id=45731563]
+disabled = true
+
 [editable path="HurtBox"]
 [editable path="HitBox"]
+

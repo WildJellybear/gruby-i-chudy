@@ -3,6 +3,16 @@ class_name Player
 extends CharacterBody2D
 # class_name Player
 
+## Possible character states affecting movement, combat and character selection.
+enum DefeatState {
+	NORMAL,
+	EXHAUSTED,
+	DEAD
+}
+
+## Current defeat state of the character.
+var defeat_state: DefeatState = DefeatState.NORMAL
+
 # Czy dana postac jest aktywna?
 var is_active: bool = false
 
@@ -36,13 +46,32 @@ func _ready() -> void:
 	vital.emit_current.call_deferred() # let listeners that are ready later get the initial value
 	if start_active:
 		Game.player = self
+		
 
+## Returns whether the character is able to move and attack.
+func can_act() -> bool:
+	return defeat_state == DefeatState.NORMAL
+
+
+## Returns whether the character can be selected as the active character.
+func can_be_selected() -> bool:
+	return defeat_state != DefeatState.DEAD
+
+## Handles attack input when the active character is able to act.
 func _process(_delta: float) -> void:
+	if not can_act():
+		return
+
 	if is_active and Input.is_action_just_pressed("Attack"):
 		begin_attack()
 
 
+## Handles player movement and following unless the character is defeated.
 func _physics_process(_delta: float) -> void:
+	if not can_act():
+		velocity = Vector2.ZERO
+		return
+
 	if is_active:
 		player_movement()
 	else:
@@ -68,8 +97,13 @@ func player_movement() -> void:
 
 ############## Animation #############################
 
-# Dobiera animację ruchu lub stania według kierunku
+## Selects an animation based on the defeat state, movement and direction.
 func update_animation() -> void:
+	if not can_act():
+		animated_sprite_2d.flip_h = false
+		play_animation("defeated")
+		return
+
 	var is_moving: bool = velocity != Vector2.ZERO
 
 	animated_sprite_2d.flip_h = facing_direction.x > 0
@@ -112,9 +146,11 @@ func play_animation(animation_name: StringName) -> void:
 
 ######### Combat #########
 
-func begin_attack():
-	if is_attacking:
+## Starts an attack if the character is able to act and is not already attacking.
+func begin_attack() -> void:
+	if not can_act() or is_attacking:
 		return
+
 	is_attacking = true
 	
 	# attack in coursor direction
@@ -123,10 +159,18 @@ func begin_attack():
 	hitbox.collision.debug_color = Color.RED
 	attack_timer.start()
 
-func _on_attack_timer_timeout() -> void:
-	hitbox.disabled(true)
+
+## Cancels the current attack and disables the attack hitbox.
+func stop_attack() -> void:
+	attack_timer.stop()
+	hitbox.collision.set_deferred("disabled", true)
 	hitbox.collision.debug_color = Color(0, 0.6, 0.69, 0.41)
 	is_attacking = false
+
+
+## Ends the current attack when the attack timer expires.
+func _on_attack_timer_timeout() -> void:
+	stop_attack()
 
 
 ## Stat shown as this character's "health" (Health or Hunger). Override in subclasses.
@@ -136,7 +180,23 @@ func get_vital_stat() -> Node:
 func _on_vital_changed(value: float, max_value: float) -> void:
 	Events.player_health_changed.emit(self, value, max_value)
 
+## Permanently disables the character and notifies other systems about its death.
 func _on_death() -> void:
+	if defeat_state == DefeatState.DEAD:
+		return
+
+	set_defeat_state(DefeatState.DEAD)
+
+	# Prevent further damage.
+	$HurtBox.set_deferred("monitoring", false)
+
+	# Remove the dead character from player-related groups.
+	if is_in_group("player"):
+		remove_from_group("player")
+
+	if is_in_group("playable_characters"):
+		remove_from_group("playable_characters")
+
 	print("Player died!")
 	Events.player_dead.emit(self)
 
@@ -162,3 +222,22 @@ func follow_active_character() -> void:
 
 	update_animation()
 	move_and_slide()
+	
+	
+####### DEFEAT STATE #########
+## Changes the defeat state and stops ongoing actions when necessary.
+func set_defeat_state(new_state: DefeatState) -> void:
+	# Death is permanent and repeated state changes are ignored.
+	if defeat_state == DefeatState.DEAD:
+		return
+
+	if defeat_state == new_state:
+		return
+
+	defeat_state = new_state
+
+	if not can_act():
+		velocity = Vector2.ZERO
+		stop_attack()
+
+	update_animation()

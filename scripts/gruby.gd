@@ -1,20 +1,48 @@
+
 extends Player
 
+## Amount of hunger consumed by a single attack.
+const HUNGER_PER_ATTACK: float = 10.0
+
+## Hunger component used as Gruby's primary vital stat.
 @onready var hunger: Hunger = $Hunger
 
-const HUNGER_PER_ATTACK: float = 10
 
-## For Gruby, hunger is his "health"
+## Returns Hunger instead of Health as Gruby's primary vital stat.
 func get_vital_stat() -> Node:
-	return $Health #TODO: replace with $Hunger
+	return $Hunger
 
-## Manages Gruby attack
-## overrides Player begin_attack()
+
+## Starts an attack and consumes hunger only if the attack can be performed.
 func begin_attack() -> void:
-	super.begin_attack()
-	hunger.increase_hunger(HUNGER_PER_ATTACK)
+	if not can_act() or is_attacking:
+		return
 
-## Handles hunger reaching maximum
+	super.begin_attack()
+	hunger.decrease_hunger(HUNGER_PER_ATTACK)
+
+
+## Disables movement and combat when Gruby runs out of hunger.
 func _on_starving() -> void:
+	if defeat_state != DefeatState.NORMAL:
+		return
+
+	set_defeat_state(DefeatState.EXHAUSTED)
+
 	Events.gruby_starving.emit(self)
-	print("I'M HUNGRY!!!")
+	print("Gruby is exhausted!")
+
+
+## Restores Gruby's ability to act when his hunger is replenished.
+func _on_vital_changed(value: float, max_value: float) -> void:
+	if defeat_state == DefeatState.EXHAUSTED and value > 0.0:
+		set_defeat_state(DefeatState.NORMAL)
+		print("Gruby recovered from exhaustion!")
+
+	super._on_vital_changed(value, max_value)
+
+
+## Ignores death from the inherited Health component until the damage system is reworked.
+func _on_death() -> void:
+	# Gruby's defeat state is controlled exclusively by Hunger.
+	pass
