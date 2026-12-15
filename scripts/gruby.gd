@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-
-=======
 class_name Gruby
->>>>>>> 0166ab9 (Obstacles; Empowered obstacles)
 extends Player
 
 ## Amount of hunger consumed by a single attack.
@@ -56,8 +52,6 @@ func _on_vital_changed(value: float, max_value: float) -> void:
 func _on_death() -> void:
 	# Gruby's defeat state is controlled exclusively by Hunger.
 	pass
-=======
-	print("I'M HUNGRY!!!")
 
 ## overrides Player apply_magic_potion()
 func apply_magic_potion() -> void:
@@ -73,4 +67,3 @@ func end_magic_potion() -> void:
 	print("Gruby's potion effect ended")
 	hit_box.empowered = false
 	super.end_magic_potion()
->>>>>>> 0166ab9 (Obstacles; Empowered obstacles)
