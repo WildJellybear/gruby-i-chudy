@@ -26,6 +26,7 @@ health = NodePath("../Health")
 shape = SubResource("CircleShape2D_d436m")
 
 [node name="Health" parent="." unique_id=1337372008 instance=ExtResource("4_cdnle")]
+MAX_HP = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1545167065]
 position = Vector2(0, -3)

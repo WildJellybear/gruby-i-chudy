@@ -8,7 +8,7 @@
 [node name="Sprite2D" parent="." index="0" unique_id=717432602]
 script = ExtResource("3_f2lpu")
 
-[node name="Health" parent="." index="2" unique_id=1337372008]
-MAX_HP = 100
+[node name="HurtBox" parent="." index="1" unique_id=832653491]
+empowered = true
 
 [editable path="HurtBox"]
