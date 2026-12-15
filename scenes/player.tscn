@@ -90,6 +90,7 @@ collision_layer = 4
 
 [node name="CollisionShape2D" parent="HitBox" index="0" unique_id=45731563]
 shape = SubResource("ConvexPolygonShape2D_fjrip")
+disabled = true
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=1682296653]
 wait_time = 0.5
