@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dxqas1v8bqr0x"]
+
+[ext_resource type="Script" uid="uid://cm2cojv8sosgn" path="res://scripts/map_objects/obstacle.gd" id="1_rsgx2"]
+[ext_resource type="Texture2D" uid="uid://c6kr61nbqvhnj" path="res://assets/icons/big_rock.png" id="2_2ekfw"]
+[ext_resource type="PackedScene" uid="uid://ddxxqaw5h62c" path="res://scenes/combat/hurt_box.tscn" id="3_pkkcv"]
+[ext_resource type="PackedScene" uid="uid://dqe8h8qsen50a" path="res://scenes/combat/health.tscn" id="4_cdnle"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d436m"]
+radius = 15.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2rsb"]
+size = Vector2(28, 15)
+
+[node name="Obstacle" type="StaticBody2D" unique_id=1377446890]
+script = ExtResource("1_rsgx2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=717432602]
+texture = ExtResource("2_2ekfw")
+offset = Vector2(0, -8)
+
+[node name="HurtBox" parent="." unique_id=832653491 node_paths=PackedStringArray("health") instance=ExtResource("3_pkkcv")]
+position = Vector2(0, -7)
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" parent="HurtBox" index="0" unique_id=429369257]
+shape = SubResource("CircleShape2D_d436m")
+
+[node name="Health" parent="." unique_id=1337372008 instance=ExtResource("4_cdnle")]
+MAX_HP = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1545167065]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_d2rsb")
+
+[connection signal="death" from="Health" to="." method="_on_destroyed"]
+
+[editable path="HurtBox"]

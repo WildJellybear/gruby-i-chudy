@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 
+=======
+class_name Gruby
+>>>>>>> 0166ab9 (Obstacles; Empowered obstacles)
 extends Player
 
 ## Amount of hunger consumed by a single attack.
@@ -6,6 +10,7 @@ const HUNGER_PER_ATTACK: float = 10.0
 
 ## Hunger component used as Gruby's primary vital stat.
 @onready var hunger: Hunger = $Hunger
+@onready var hit_box: HitBox = $HitBox
 
 
 ## Returns Hunger instead of Health as Gruby's primary vital stat.
@@ -23,6 +28,11 @@ func begin_attack() -> void:
 
 
 ## Disables movement and combat when Gruby runs out of hunger.
+func _on_attack_timer_timeout() -> void:
+	super._on_attack_timer_timeout()
+	end_magic_potion()
+
+## Handles hunger reaching maximum
 func _on_starving() -> void:
 	if defeat_state != DefeatState.NORMAL:
 		return
@@ -46,3 +56,21 @@ func _on_vital_changed(value: float, max_value: float) -> void:
 func _on_death() -> void:
 	# Gruby's defeat state is controlled exclusively by Hunger.
 	pass
+=======
+	print("I'M HUNGRY!!!")
+
+## overrides Player apply_magic_potion()
+func apply_magic_potion() -> void:
+	if is_buffed:
+		return
+	print("Gruby drank potion")
+	super.apply_magic_potion()
+	hit_box.empowered = true
+
+func end_magic_potion() -> void:
+	if not is_buffed:
+		return
+	print("Gruby's potion effect ended")
+	hit_box.empowered = false
+	super.end_magic_potion()
+>>>>>>> 0166ab9 (Obstacles; Empowered obstacles)

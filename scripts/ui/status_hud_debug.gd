@@ -16,6 +16,7 @@ func _ready() -> void:
 	$Panel/Buttons/Swap.pressed.connect(_on_swap)
 	$Panel/Buttons/Damage.pressed.connect(_change.bind(-step))
 	$Panel/Buttons/Heal.pressed.connect(_change.bind(step))
+	$Panel/Buttons/DrinkPotion.pressed.connect(_drink_potion)
 
 
 ## Switches the active character displayed by the HUD.
@@ -50,3 +51,6 @@ func _change(amount: float) -> void:
 			stat.heal(int(amount))
 		else:
 			stat.take_dmg(int(-amount))
+
+func _drink_potion() -> void:
+	Game.player.apply_magic_potion()

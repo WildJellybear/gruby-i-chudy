@@ -167,8 +167,6 @@ radius = 13.0
 height = 38.0
 
 [node name="gruby" unique_id=1932053902 instance=ExtResource("1_cukkc")]
-collision_layer = 3
-collision_mask = 3
 script = ExtResource("2_7jhmo")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1245868877]
@@ -187,6 +185,9 @@ position = Vector2(15, -13)
 position = Vector2(-15, 3)
 shape = SubResource("CapsuleShape2D_fjrip")
 disabled = true
+
+[node name="AttackTimer" parent="." index="5" unique_id=1682296653]
+one_shot = true
 
 [node name="Hunger" parent="." index="6" unique_id=550516409 instance=ExtResource("6_uygwj")]
 
