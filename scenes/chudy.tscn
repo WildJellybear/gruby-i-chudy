@@ -190,14 +190,21 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ssis7"]
+radius = 5.0
+
 [node name="chudy" unique_id=1932053902 instance=ExtResource("1_bwka5")]
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1245868877]
 sprite_frames = SubResource("SpriteFrames_bwka5")
 animation = &"idle_down"
 
+[node name="CollisionShape2D" parent="HurtBox" parent_id_path=PackedInt32Array(832653491) index="0" unique_id=429369257]
+shape = SubResource("CircleShape2D_ssis7")
+
 [node name="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(896387180) index="0" unique_id=45731563]
 disabled = true
 
 [editable path="HurtBox"]
 [editable path="HitBox"]
+

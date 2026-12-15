@@ -22,18 +22,23 @@ grow_horizontal = 0
 [node name="Buttons" type="VBoxContainer" parent="Panel" unique_id=214926044]
 layout_mode = 2
 
+
 [node name="Swap" type="Button" parent="Panel/Buttons" unique_id=247272799]
 layout_mode = 2
+focus_mode = 0
 text = "Swap character"
 
 [node name="Damage" type="Button" parent="Panel/Buttons" unique_id=1266810061]
 layout_mode = 2
+focus_mode = 0
 text = "Damage"
 
 [node name="Heal" type="Button" parent="Panel/Buttons" unique_id=1344076148]
 layout_mode = 2
+focus_mode = 0
 text = "Heal"
 
 [node name="DrinkPotion" type="Button" parent="Panel/Buttons" unique_id=991482893]
 layout_mode = 2
+focus_mode = 0
 text = "Drink potion"
