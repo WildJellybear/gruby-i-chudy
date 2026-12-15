@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://b78uaa6l8djgh" path="res://scripts/world.gd" id="1_lakw3"]
 [ext_resource type="Texture2D" uid="uid://ddk5yvls678c3" path="res://assets/plains.png" id="1_nnsk1"]
 [ext_resource type="PackedScene" uid="uid://b8dvhb10wr6hd" path="res://scenes/ui/status_hud_debug.tscn" id="2_7r4gi"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="3_pause"]
 [ext_resource type="Texture2D" uid="uid://butirh43xryq1" path="res://assets/objects.png" id="2_rwgxs"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="3_pause"]
 [ext_resource type="PackedScene" uid="uid://dpo6lwj6y3c4n" path="res://scenes/enemies/soldier.tscn" id="4_qfnet"]
 [ext_resource type="PackedScene" uid="uid://clb06t7m4matc" path="res://scenes/chudy.tscn" id="6_7t5mc"]
 [ext_resource type="PackedScene" uid="uid://mxjek6p3gmwd" path="res://scenes/enemies/boar.tscn" id="6_qfnet"]
@@ -118,7 +118,7 @@ script = ExtResource("1_lakw3")
 
 [node name="StatusHUDDebug" parent="." unique_id=61299330 instance=ExtResource("2_7r4gi")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("3_pause")]
+[node name="PauseMenu" parent="." unique_id=1346771401 instance=ExtResource("3_pause")]
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1976496549]
 tile_set = SubResource("TileSet_126ht")
