@@ -15,6 +15,8 @@ var defeat_state: DefeatState = DefeatState.NORMAL
 
 # Czy dana postac jest aktywna?
 var is_active: bool = false
+## True if is buffed by magic potion
+var is_buffed: bool = false
 
 # Character following
 var follow_target: Player = null
@@ -32,6 +34,8 @@ var facing_direction: Vector2 = Vector2.DOWN
 var is_attacking: bool = false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+## Player hitbox. It's collision box has to be aligned with +X axis by default
+## for attack in coursor dir do work
 @onready var hitbox: HitBox = $HitBox
 @onready var attack_timer: Timer = $AttackTimer
 
@@ -150,6 +154,9 @@ func begin_attack() -> void:
 		return
 
 	is_attacking = true
+	
+	# attack in coursor direction
+	hitbox.look_at(get_global_mouse_position())
 	hitbox.disabled(false)
 	hitbox.collision.debug_color = Color.RED
 	attack_timer.start()
@@ -243,3 +250,12 @@ func set_defeat_state(new_state: DefeatState) -> void:
 ## Override in subclasses (e.g. Gruby for Food, Chudy for healing Mixtures).
 func can_use_item(_item: InventoryItemData) -> bool:
 	return false
+########## Magic potion ###########
+
+## Empowers character, implemented by gruby and chudy accordingly
+func apply_magic_potion() -> void:
+	is_buffed = true
+
+## Ends buff from magic potion, implemented by gruby and chudy accordingly
+func end_magic_potion() -> void:
+	is_buffed = false

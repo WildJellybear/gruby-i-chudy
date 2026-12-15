@@ -7,6 +7,8 @@ class_name HurtBox
 
 # Object modified when taking damage
 @export var health: Health = null
+## Indicator if hurtbox is empowered. Empowered hurtboxes are resistant to non-empowered attacks
+@export var empowered: bool = false
 
 func _ready() -> void:
 	assert(health != null, "Missing Health component")
@@ -17,4 +19,9 @@ func _on_area_entered(area: Area2D) -> void:
 	var hb := area as HitBox
 	assert(hb != null, "Invalid object detected")
 	
+	take_hit(hb)
+
+func take_hit(hb: HitBox) -> void:
+	if empowered and not hb.empowered:
+		return
 	health.take_dmg(hb.get_damage())
