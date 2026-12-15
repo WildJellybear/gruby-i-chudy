@@ -77,3 +77,27 @@ signal player_health_changed(player: Player, value: float, max_value: float)
 ## May be listened to by objects which react to the game being paused
 ## (e.g. music, animations).
 signal pause_changed(is_paused: bool)
+
+## Emitted by Passage instance
+## when player enters exclusive area (uses exclusive passage)
+## 
+## Listened by game manager
+signal exclusive_area_entered(player: Player)
+
+## Emitted by Passage instance
+## when player exits exclusive area (uses exclusive passage)
+## 
+## Listened by game manager
+signal exclusive_area_exited(player: Player)
+
+## Emitted by Passage instance
+## when player starts travel
+## 
+## Listened by game manager
+signal travel_started(player: Player)
+
+## Emitted by Passage instance
+## when player finishes travel
+## 
+## Listened by game manager
+signal travel_finished(player: Player)
