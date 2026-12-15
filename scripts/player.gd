@@ -32,6 +32,8 @@ var facing_direction: Vector2 = Vector2.DOWN
 var is_attacking: bool = false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+## Player hitbox. It's collision box has to be aligned with +X axis by default
+## for attack in coursor dir do work
 @onready var hitbox: HitBox = $HitBox
 @onready var attack_timer: Timer = $AttackTimer
 
@@ -150,6 +152,9 @@ func begin_attack() -> void:
 		return
 
 	is_attacking = true
+	
+	# attack in coursor direction
+	hitbox.look_at(get_global_mouse_position())
 	hitbox.disabled(false)
 	hitbox.collision.debug_color = Color.RED
 	attack_timer.start()

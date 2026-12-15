@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dqe8h8qsen50a" path="res://scenes/combat/health.tscn" id="3_dqkch"]
 [ext_resource type="PackedScene" uid="uid://ddxxqaw5h62c" path="res://scenes/combat/hurt_box.tscn" id="4_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://llfutwni40e8" path="res://scenes/combat/hit_box.tscn" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://b73bts5xgu4vq" path="res://scripts/combat/fan_shape_2d.gd" id="6_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qm0ti"]
 atlas = ExtResource("2_qhqgy")
@@ -59,6 +60,13 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_k0juu"]
 radius = 5.0
 
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_fjrip"]
+points = PackedVector2Array(0, 0, 20.478802, -14.339411, 23.33951, -8.959199, 24.813654, -3.0467336, 24.813654, 3.0467336, 23.33951, 8.959199, 20.478802, 14.339411)
+script = ExtResource("6_tuyoq")
+radius = 25.0
+angle = 70.0
+metadata/_custom_type_script = "uid://b73bts5xgu4vq"
+
 [node name="player" type="CharacterBody2D" unique_id=1932053902 groups=["player"]]
 y_sort_enabled = true
 script = ExtResource("1_g2els")
@@ -80,8 +88,14 @@ health = NodePath("../Health")
 [node name="HitBox" parent="." unique_id=896387180 instance=ExtResource("5_qlg0r")]
 collision_layer = 4
 
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=45731563]
+shape = SubResource("ConvexPolygonShape2D_fjrip")
+disabled = true
+
 [node name="AttackTimer" type="Timer" parent="." unique_id=1682296653]
 wait_time = 0.5
 
 [connection signal="death" from="Health" to="." method="_on_death"]
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+
+[editable path="HitBox"]
