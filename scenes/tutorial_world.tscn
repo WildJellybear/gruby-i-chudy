@@ -106,6 +106,7 @@ script = ExtResource("1_llvul")
 [node name="TileMap" type="TileMap" parent="." unique_id=1976496549]
 tile_set = SubResource("TileSet_126ht")
 format = 2
+layer_0/tile_data = PackedInt32Array(720915, 131072, 5, 720916, 131072, 5, 655380, 131072, 5, 655379, 131072, 5, 589843, 131072, 5, 589844, 131072, 5, 524308, 131072, 5, 524307, 131072, 5, 458771, 131072, 5, 393235, 131072, 5, 327699, 131072, 5, 262163, 131072, 5, 196627, 131072, 5, 131091, 131072, 5, 65555, 131072, 5, 65556, 131072, 5, 131092, 131072, 5, 196628, 131072, 5, 262164, 131072, 5, 327700, 131072, 5, 458772, 131072, 5, 393236, 131072, 5, 720917, 131072, 5, 720918, 131072, 5, 720919, 131072, 5, 720920, 131072, 5, 655384, 131072, 5, 589848, 131072, 5, 524312, 131072, 5, 458776, 131072, 5, 393240, 131072, 5, 327704, 131072, 5, 262168, 131072, 5, 196632, 131072, 5, 131096, 131072, 5, 65560, 131072, 5, 65559, 131072, 5, 65558, 131072, 5, 65557, 131072, 5, 24, 131072, 5, 23, 131072, 5, 22, 131072, 5, 21, 131072, 5, 131094, 131072, 5, 131095, 131072, 5, 196631, 131072, 5, 262167, 131072, 5, 327703, 131072, 5, 393239, 131072, 5, 458775, 131072, 5, 524311, 131072, 5, 589847, 131072, 5, 655383, 131072, 5, 655382, 131072, 5, 655381, 131072, 5, 589846, 131072, 5, 524310, 131072, 5, 458774, 131072, 5, 393238, 131072, 5, 327702, 131072, 5, 262166, 131072, 5, 196630, 131072, 5, 131093, 131072, 5, 196629, 131072, 5, 262165, 131072, 5, 327701, 131072, 5, 393237, 131072, 5, 458773, 131072, 5, 524309, 131072, 5, 589845, 131072, 5)
 
 [node name="cliff" type="TileMapLayer" parent="TileMap" unique_id=1374941773 groups=["navigation_geometry"]]
 use_parent_material = true
@@ -127,7 +128,7 @@ tile_map_data = PackedByteArray("AAAMAAMAAQAKAAcAAAALAAsAAQAGAAcAAAARAAgAAQAIAAY
 tile_set = SubResource("TileSet_126ht")
 
 [node name="Soldier" parent="y-sorted" unique_id=806931362 instance=ExtResource("5_xhyob")]
-position = Vector2(241, 29)
+position = Vector2(118, 184)
 
 [node name="Boar" parent="y-sorted" unique_id=1670174903 instance=ExtResource("6_600vb")]
 position = Vector2(105, 137)
@@ -148,13 +149,13 @@ position_smoothing_enabled = true
 [node name="DialogueBox" parent="y-sorted" unique_id=40921944 instance=ExtResource("10_v3dsm")]
 
 [node name="GreenPlantObject" parent="y-sorted" unique_id=1696792690 instance=ExtResource("11_638px")]
-position = Vector2(90, 17)
+position = Vector2(91, 14)
 
 [node name="BluePlantObject" parent="y-sorted" unique_id=1405234243 instance=ExtResource("12_70btc")]
-position = Vector2(251, 162)
+position = Vector2(373, 164)
 
 [node name="BluePlant" parent="y-sorted" unique_id=1272857167 instance=ExtResource("13_3skx4")]
-position = Vector2(204, 26)
+position = Vector2(275, 167)
 
 [node name="GreenPlant" parent="y-sorted" unique_id=17348897 instance=ExtResource("14_44sy1")]
 position = Vector2(71, 175)
@@ -175,4 +176,4 @@ position = Vector2(60, 114)
 position = Vector2(137, 50)
 
 [node name="Building" parent="y-sorted" unique_id=235712135 instance=ExtResource("20_76qbc")]
-position = Vector2(321, -63)
+position = Vector2(241, 0)
