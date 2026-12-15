@@ -25,6 +25,7 @@ func _ready() -> void:
 		slot.slot_index = i
 		add_child(slot)
 		slots.append(slot)
+	Events.player_changed.connect(func(_p): _reset_hold_ui())
 
 
 func attach_to_ui(
@@ -154,8 +155,17 @@ func get_selected_slot() -> ItemSlot:
 		return null
 	return slots[selected_slot_index]
 
+func _can_use_selected_slot() -> bool:
+	var slot := get_selected_slot()
+	if slot == null or slot.is_empty():
+		return false
+	var active_player := _get_active_player()
+	return active_player != null and active_player.can_use_item(slot.item)
 
 func use_selected_item() -> void:
+	if not _can_use_selected_slot():
+		return
+		
 	var slot := get_selected_slot()
 	if slot == null or slot.is_empty():
 		return
@@ -217,6 +227,9 @@ func _process(delta: float) -> void:
 	if _hold_consumed:
 		return
 
+	if not _can_use_selected_slot():
+		_reset_hold_ui()
+		return
 	var slot := get_selected_slot()
 	if slot == null or slot.is_empty():
 		_reset_hold_ui()
@@ -257,3 +270,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		use_selected_item()
 		get_viewport().set_input_as_handled()
 		return
+		

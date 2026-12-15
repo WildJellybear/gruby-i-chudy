@@ -236,3 +236,10 @@ func set_defeat_state(new_state: DefeatState) -> void:
 		stop_attack()
 
 	update_animation()
+
+
+
+## Returns whether this character can currently use the given inventory item.
+## Override in subclasses (e.g. Gruby for Food, Chudy for healing Mixtures).
+func can_use_item(_item: InventoryItemData) -> bool:
+	return false

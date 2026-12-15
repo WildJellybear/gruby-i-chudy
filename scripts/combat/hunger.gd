@@ -23,6 +23,10 @@ signal starving()
 signal changed(value: float, max_value: float)
 
 
+func is_full() -> bool:
+	return hunger >= MAX_HUNGER
+
+
 ## Gradually decreases hunger when passive hunger depletion is enabled.
 func _process(delta: float) -> void:
 	if idle_starving:

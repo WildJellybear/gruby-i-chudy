@@ -46,3 +46,24 @@ func _on_vital_changed(value: float, max_value: float) -> void:
 func _on_death() -> void:
 	# Gruby's defeat state is controlled exclusively by Hunger.
 	pass
+
+## food consumption and item use
+
+func _ready() -> void:
+	super._ready()
+	Events.item_used.connect(_on_item_used)
+
+
+func can_use_item(item: InventoryItemData) -> bool:
+	if item == null or defeat_state == DefeatState.DEAD:
+		return false
+	if item.type == "Food":
+		return not hunger.is_full()
+	return false
+
+
+func _on_item_used(item: InventoryItemData, user: Player) -> void:
+	if user != self:
+		return
+	if item.type == "Food":
+		hunger.feed(float(item.effect_value))
