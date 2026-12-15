@@ -6,6 +6,9 @@ class_name HitBox
 
 var damage: int = 10
 
+## Indicates if attack is empowered. Empowered attack can deal damage to empowered hurtboxes
+@export var empowered: bool = false
+
 @onready var collision: CollisionShape2D = $CollisionShape2D
 
 # Calculate damage

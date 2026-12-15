@@ -15,6 +15,8 @@ var defeat_state: DefeatState = DefeatState.NORMAL
 
 # Czy dana postac jest aktywna?
 var is_active: bool = false
+## True if is buffed by magic potion
+var is_buffed: bool = false
 
 # Character following
 var follow_target: Player = null
@@ -241,3 +243,14 @@ func set_defeat_state(new_state: DefeatState) -> void:
 		stop_attack()
 
 	update_animation()
+
+
+########## Magic potion ###########
+
+## Empowers character, implemented by gruby and chudy accordingly
+func apply_magic_potion() -> void:
+	is_buffed = true
+
+## Ends buff from magic potion, implemented by gruby and chudy accordingly
+func end_magic_potion() -> void:
+	is_buffed = false

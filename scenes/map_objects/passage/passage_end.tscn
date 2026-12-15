@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b2lhj50piuq3e"]
+
+[ext_resource type="Script" uid="uid://bp4s14q1ospi3" path="res://scripts/map_objects/passage/passage_end.gd" id="1_c2x64"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_126ht"]
+
+[node name="PassageEnd" type="Area2D" unique_id=1335410972]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_c2x64")
+
+[node name="Arrival" type="Marker2D" parent="." unique_id=2108988927]
+
+[node name="DetectionArea" type="CollisionShape2D" parent="." unique_id=1228401338]
+shape = SubResource("CircleShape2D_126ht")
+debug_color = Color(0.8139395, 0.17571968, 0.89556855, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

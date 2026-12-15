@@ -1,7 +1,17 @@
 class_name Health extends Node2D
 
-const MAX_HP: int = 100
+## Allows to be set while instanciating (including from Inspector),
+##	 but not editable when ready
+@export var MAX_HP: int = 100:
+	set(value):
+		if is_node_ready():
+			push_error("MAX_HEALTH is read-only")
+			return
+		MAX_HP= value
 var hp: int = MAX_HP
+
+func _ready() -> void:
+	hp = MAX_HP # needs to be done because setting in inspector works after instanciating
 
 ## Emitted when health is depleted
 signal death()

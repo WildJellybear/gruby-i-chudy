@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8dvhb10wr6hd"]
 
 [ext_resource type="Script" uid="uid://c5bqu4o1u1rry" path="res://scripts/ui/status_hud_debug.gd" id="1_dbg"]
-[ext_resource type="PackedScene" path="res://scenes/ui/status_hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" uid="uid://36ljtbswcj15" path="res://scenes/ui/status_hud.tscn" id="2_hud"]
 
 [node name="StatusHUDDebug" type="CanvasLayer" unique_id=1486320203]
 layer = 10
@@ -11,7 +11,6 @@ script = ExtResource("1_dbg")
 secondary_placement = 1
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=1504849762]
-layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -39,3 +38,7 @@ layout_mode = 2
 focus_mode = 0
 text = "Heal"
 
+[node name="DrinkPotion" type="Button" parent="Panel/Buttons" unique_id=991482893]
+layout_mode = 2
+focus_mode = 0
+text = "Drink potion"

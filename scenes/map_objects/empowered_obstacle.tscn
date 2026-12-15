@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c5x44rl0gnqf"]
+
+[ext_resource type="PackedScene" uid="uid://dxqas1v8bqr0x" path="res://scenes/map_objects/obstacle.tscn" id="1_se1oy"]
+[ext_resource type="Script" uid="uid://bqy7n555mnc7y" path="res://scripts/effects/looped_tint.gd" id="3_f2lpu"]
+
+[node name="EmpoweredObstacle" unique_id=1377446890 instance=ExtResource("1_se1oy")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=717432602]
+script = ExtResource("3_f2lpu")
+
+[node name="HurtBox" parent="." index="1" unique_id=832653491]
+empowered = true
+
+[editable path="HurtBox"]

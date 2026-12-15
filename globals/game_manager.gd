@@ -37,3 +37,25 @@ func _apply_pause() -> void:
 	if get_tree().paused != p:
 		get_tree().paused = p
 		Events.pause_changed.emit(p)
+
+func _ready() -> void:
+	Events.travel_started.connect(_on_travel_started)
+	Events.travel_finished.connect(_on_travel_finished)
+	Events.exclusive_area_entered.connect(_on_exclusive_area_entered)
+	Events.exclusive_area_exited.connect(_on_exclusive_area_exited)
+
+
+func _on_travel_started(_player: Player) -> void:
+	print("Travel started") # TODO: Turn off player controller
+
+
+func _on_travel_finished(_player: Player) -> void:
+	print("Travel finished") # TODO: Turn on player controller
+
+
+func _on_exclusive_area_entered(_player: Player) -> void:
+	print("Exclusive area entered") # TODO: Disable character switching and following
+
+
+func _on_exclusive_area_exited(_player: Player) -> void:
+	print("Exclusive area exited") # TODO: Enable character switching and following
