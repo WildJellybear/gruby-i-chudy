@@ -1,0 +1,301 @@
+[gd_scene format=4 uid="uid://dlddl17pruai5"]
+
+[ext_resource type="PackedScene" uid="uid://0iraun0yaldc" path="res://scenes/levels/level.tscn" id="1_btahq"]
+[ext_resource type="Texture2D" uid="uid://ddk5yvls678c3" path="res://assets/plains.png" id="2_px3xn"]
+[ext_resource type="Texture2D" uid="uid://butirh43xryq1" path="res://assets/objects.png" id="3_8cjxf"]
+[ext_resource type="PackedScene" uid="uid://dpo6lwj6y3c4n" path="res://scenes/enemies/soldier.tscn" id="4_jtmcs"]
+[ext_resource type="PackedScene" uid="uid://mxjek6p3gmwd" path="res://scenes/enemies/boar.tscn" id="5_3lsws"]
+[ext_resource type="PackedScene" uid="uid://dm2gv5n14vcts" path="res://scenes/npcs/trader.tscn" id="6_yywnm"]
+[ext_resource type="PackedScene" uid="uid://82xnw8ub42su" path="res://scenes/plant_object/green_plant_object.tscn" id="7_rny25"]
+[ext_resource type="PackedScene" uid="uid://8u35qn0kufk7" path="res://scenes/plant_object/blue_plant_object.tscn" id="8_gc5je"]
+[ext_resource type="PackedScene" uid="uid://do5j0e0od4osk" path="res://scenes/items/blue_plant.tscn" id="9_yxm4g"]
+[ext_resource type="PackedScene" uid="uid://dngh2jl0vwtmr" path="res://scenes/items/green_plant.tscn" id="10_ues0t"]
+[ext_resource type="PackedScene" uid="uid://bm3vt3cbcwj7x" path="res://scenes/items/magic_potion.tscn" id="11_0e0f6"]
+[ext_resource type="PackedScene" uid="uid://di8qgnhts00jg" path="res://scenes/items/sword.tscn" id="12_68ntl"]
+[ext_resource type="PackedScene" uid="uid://besxuogxokrl4" path="res://scenes/items/mushroom.tscn" id="13_jjsu1"]
+[ext_resource type="PackedScene" uid="uid://bcw1hv2bqkwwe" path="res://scenes/items/meat_boar.tscn" id="14_c1wn0"]
+[ext_resource type="PackedScene" uid="uid://c8tfb5ton6gkb" path="res://scenes/items/big_rock.tscn" id="15_rm5ru"]
+[ext_resource type="PackedScene" uid="uid://dxqas1v8bqr0x" path="res://scenes/map_objects/obstacle.tscn" id="16_ocgkh"]
+[ext_resource type="PackedScene" uid="uid://c5x44rl0gnqf" path="res://scenes/map_objects/empowered_obstacle.tscn" id="17_6gyxr"]
+[ext_resource type="PackedScene" uid="uid://doq4ok5dj7lrj" path="res://scenes/map_objects/passage/passage.tscn" id="18_usygc"]
+[ext_resource type="Script" uid="uid://d20dhvpi56cbb" path="res://scripts/map_objects/passage/test_transition.gd" id="19_jfpb5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_71j4m"]
+texture = ExtResource("2_px3xn")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:7/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qfnet"]
+texture = ExtResource("3_8cjxf")
+0:0/0 = 0
+0:1/0 = 0
+5:0/0 = 0
+0:5/size_in_atlas = Vector2i(3, 4)
+0:5/0 = 0
+0:5/0/texture_origin = Vector2i(0, 16)
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.510959, 5.3957634, -9.532513, -0.8992939, 8, -0.8992939, 10.791523, 3.2374573, 9.172794, 9.172796, -6.2950554, 10.07209)
+6:7/size_in_atlas = Vector2i(2, 2)
+6:7/0 = 0
+6:7/0/texture_origin = Vector2i(0, 8)
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-14.748416, 2.3381634, -5.3957615, -0.8992939, 13.489403, 0.35971832, 9.532513, 5.935339, -9.89223, 6.6547737)
+8:6/size_in_atlas = Vector2i(2, 3)
+8:6/0 = 0
+8:6/0/texture_origin = Vector2i(0, 16)
+8:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.036044, 0.71943474, 5.3957615, 0, 3.7770329, 5.215904, -5.036044, 4.6763268)
+10:7/size_in_atlas = Vector2i(2, 2)
+10:7/0 = 0
+10:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.107969, 2.5490456, -8, -4.1422005, 8, -3.186308, 11.152077, 1.5931549, 8, 8, -8, 8)
+10:0/size_in_atlas = Vector2i(2, 1)
+10:0/0 = 0
+11:2/size_in_atlas = Vector2i(1, 2)
+11:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_i7141"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_71j4m")
+sources/1 = SubResource("TileSetAtlasSource_qfnet")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2lf6f"]
+texture = ExtResource("2_px3xn")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:7/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7iits"]
+texture = ExtResource("3_8cjxf")
+0:0/0 = 0
+0:1/0 = 0
+5:0/0 = 0
+0:5/size_in_atlas = Vector2i(3, 4)
+0:5/0 = 0
+0:5/0/texture_origin = Vector2i(0, 16)
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.510959, 5.3957634, -9.532513, -0.8992939, 8, -0.8992939, 10.791523, 3.2374573, 9.172794, 9.172796, -6.2950554, 10.07209)
+6:7/size_in_atlas = Vector2i(2, 2)
+6:7/0 = 0
+6:7/0/texture_origin = Vector2i(0, 8)
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-14.748416, 2.3381634, -5.3957615, -0.8992939, 13.489403, 0.35971832, 9.532513, 5.935339, -9.89223, 6.6547737)
+8:6/size_in_atlas = Vector2i(2, 3)
+8:6/0 = 0
+8:6/0/texture_origin = Vector2i(0, 16)
+8:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.036044, 0.71943474, 5.3957615, 0, 3.7770329, 5.215904, -5.036044, 4.6763268)
+10:7/size_in_atlas = Vector2i(2, 2)
+10:7/0 = 0
+10:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.107969, 2.5490456, -8, -4.1422005, 8, -3.186308, 11.152077, 1.5931549, 8, 8, -8, 8)
+10:0/size_in_atlas = Vector2i(2, 1)
+10:0/0 = 0
+11:2/size_in_atlas = Vector2i(1, 2)
+11:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_oo54l"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_2lf6f")
+sources/1 = SubResource("TileSetAtlasSource_7iits")
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ctatt"]
+vertices = PackedVector2Array(217.72656, 87.25, 87.38281, 88.82031, 91.46875, 73.78906, 188.00781, 72, 212.97656, 72, 241.52344, 79.00781, 195.3125, 143.92188, 206.84375, 154.25, 202.70313, 176.6875, 177.50781, 175.00781, 142.72656, 169.15625, 138.70313, 160.6875, 328.0625, -8.8125, 329.9375, 236, 296.52344, 127.21094, 283.46875, 89.78906, 279.3828, 104.82031, 113.50781, 159.00781, 89.72656, 167.25, 56.523438, 159.21094, 62.84375, 90.25, 220.35156, 57.007813, 276.25, 79.10156, 248.63281, 79.10156, 153.72656, 183.25, 133.77344, 181.78906, 289.53906, 149.59375, 197.77344, 197.78906, 206.72656, 185.15625, 266.96094, 148.20313, 178.21875, 59.007813, 84.25, 63.101563, 266.96094, 129.25, 254.82813, 106.25, 235.46875, 137.78906, 231.38281, 152.82031, 250.32031, 102.203125, 228.25, 127.10156, 235.20313, 102.78125, 248.5, 79.46875, 49.539063, 181.59375, 212.46875, 45.0625, -45.0625, -0.171875, 187.6875, 43.59375, 56.601563, 63.101563, -46.9375, 236, 171.20313, 198.77344, 107.203125, 182.77344, 26.960938, 180.20313, 26.960938, 161.25, 200.60156, 127.10156, 51.3125, 79.921875)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedInt32Array(6, 7, 8, 9, 10, 11), PackedInt32Array(12, 13, 14), PackedInt32Array(15, 12, 14, 16), PackedInt32Array(1, 17, 18, 19, 20), PackedInt32Array(21, 12, 22, 23, 4), PackedInt32Array(10, 9, 24, 25), PackedInt32Array(26, 14, 13), PackedInt32Array(26, 13, 27, 28, 29), PackedInt32Array(30, 3, 2, 31), PackedInt32Array(16, 14, 32, 33), PackedInt32Array(12, 15, 22), PackedInt32Array(34, 33, 32, 29, 35), PackedInt32Array(36, 33, 34, 37, 38), PackedInt32Array(4, 23, 39, 5), PackedInt32Array(29, 28, 8, 35), PackedInt32Array(7, 35, 8), PackedInt32Array(40, 19, 18), PackedInt32Array(12, 21, 41), PackedInt32Array(42, 12, 41, 43), PackedInt32Array(44, 42, 43, 30, 31), PackedInt32Array(27, 13, 45, 46), PackedInt32Array(25, 24, 46, 45, 47), PackedInt32Array(18, 47, 45, 40), PackedInt32Array(48, 40, 45), PackedInt32Array(48, 45, 42, 49), PackedInt32Array(0, 38, 37, 50, 1), PackedInt32Array(1, 50, 6, 11, 17), PackedInt32Array(20, 19, 49, 42, 51), PackedInt32Array(44, 51, 42)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-53, -8, -55, 244, 338, 244, 336, -17)])
+parsed_geometry_type = 1
+parsed_collision_mask = 1
+source_geometry_mode = 2
+source_geometry_group_name = &"navigation_geometry"
+agent_radius = 12.0
+
+[node name="World" unique_id=2023176384 instance=ExtResource("1_btahq")]
+
+[node name="TileMap" type="TileMap" parent="." index="0" unique_id=2116053001]
+z_index = -1
+tile_set = SubResource("TileSet_i7141")
+format = 2
+layer_0/tile_data = PackedInt32Array(1048589, 131072, 7, 983053, 131072, 7, 917517, 131072, 7, 851981, 131072, 7, 851982, 131072, 7, 851983, 131072, 7, 851984, 131072, 7, 851985, 131072, 7, 851986, 131072, 7, 851987, 131072, 7, 851988, 131072, 7, 917524, 131072, 7, 983060, 131072, 7, 1048596, 131072, 7, 1114132, 131072, 7, 1114131, 131072, 7, 1114130, 131072, 7, 1114129, 131072, 7, 1114128, 131072, 7, 1114127, 131072, 7, 1114126, 131072, 7, 1114125, 131072, 7)
+
+[node name="cliff" type="TileMapLayer" parent="TileMap" index="1" unique_id=1886892691 groups=["navigation_geometry"]]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAASAAIAAAACAAYAAAARAAIAAAACAAYAAAAQAAIAAAACAAYAAAAPAAIAAAACAAYAAAAOAAIAAAABAAYAAAAOAAAAAAABAAUAAAAOAAEAAAABAAUAAAASAAEAAAACAAUAAAARAAEAAAACAAUAAAAQAAEAAAACAAUAAAAPAAEAAAACAAUAAAAPAAAAAAACAAUAAAAQAAAAAAACAAUAAAARAAAAAAACAAUAAAASAAAAAAACAAUAAAAPAAoAAAAAAAUAAAAPAAkAAAAAAAUAAAAPAAsAAAAAAAYAAAAPAAgAAAAAAAQAAAA=")
+tile_set = SubResource("TileSet_i7141")
+
+[node name="ground" type="TileMapLayer" parent="TileMap" index="2" unique_id=2095916020]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAUAAAABAAAAAAACAAUAAAACAAAAAAACAAUAAAADAAAAAAACAAUAAAAEAAAAAAACAAUAAAAFAAAAAAACAAUAAAAGAAAAAAACAAUAAAAHAAAAAAABAAEAAAAHAAEAAAABAAEAAAAIAAEAAAACAAEAAAAJAAEAAAACAAEAAAAKAAEAAAADAAEAAAALAAEAAAACAAUAAAAMAAEAAAACAAUAAAANAAEAAAACAAUAAAAOAAEAAAACAAUAAAAPAAEAAAACAAUAAAAPAAIAAAACAAUAAAAQAAIAAAACAAUAAAARAAIAAAACAAUAAAAOAAIAAAACAAUAAAAKAAIAAAADAAEAAAAJAAIAAAACAAEAAAAIAAIAAAACAAEAAAAHAAIAAAABAAEAAAAGAAIAAAACAAUAAAAFAAIAAAACAAUAAAAEAAMAAAACAAUAAAADAAMAAAACAAUAAAACAAMAAAADAAAAAAABAAMAAAACAAAAAAAAAAMAAAACAAAAAAAFAAMAAAACAAUAAAAGAAMAAAACAAUAAAAHAAQAAAABAAEAAAAIAAQAAAACAAEAAAAJAAQAAAACAAEAAAAKAAQAAAADAAEAAAALAAQAAAACAAUAAAAMAAQAAAACAAUAAAANAAQAAAACAAUAAAANAAUAAAACAAUAAAAOAAUAAAACAAUAAAAPAAUAAAACAAUAAAAQAAUAAAACAAUAAAAQAAYAAAACAAUAAAARAAYAAAACAAUAAAARAAcAAAACAAUAAAAQAAcAAAACAAUAAAAPAAcAAAACAAUAAAAOAAcAAAACAAUAAAANAAcAAAACAAUAAAAMAAcAAAACAAUAAAALAAcAAAACAAUAAAAKAAgAAAADAAEAAAAJAAgAAAACAAEAAAAIAAgAAAACAAEAAAAHAAgAAAACAAEAAAAGAAgAAAACAAEAAAAFAAgAAAACAAEAAAAEAAgAAAACAAEAAAADAAgAAAACAAEAAAACAAgAAAACAAEAAAABAAgAAAACAAEAAAAJAAcAAAACAAEAAAAKAAcAAAADAAEAAAAPAAYAAAACAAUAAAAOAAYAAAACAAUAAAANAAYAAAACAAUAAAAMAAYAAAACAAUAAAALAAYAAAACAAUAAAAKAAYAAAADAAEAAAAJAAYAAAACAAEAAAAIAAYAAAACAAEAAAAHAAYAAAAFAAEAAAAGAAYAAAACAAAAAAAFAAYAAAACAAAAAAAFAAcAAAACAAEAAAAGAAkAAAACAAIAAAAHAAoAAAACAAUAAAAIAAoAAAACAAUAAAAIAAsAAAACAAUAAAAJAAsAAAACAAUAAAAKAAsAAAACAAUAAAALAAsAAAACAAUAAAAMAAsAAAACAAUAAAAMAAoAAAACAAUAAAAMAAkAAAACAAUAAAAMAAgAAAACAAUAAAAJAAUAAAACAAEAAAAIAAUAAAACAAEAAAAHAAUAAAABAAEAAAAGAAUAAAACAAUAAAAFAAUAAAACAAUAAAAEAAYAAAACAAAAAAAEAAcAAAACAAEAAAAGAAoAAAACAAUAAAAHAAsAAAACAAUAAAAKAAoAAAACAAUAAAALAAoAAAACAAUAAAALAAkAAAACAAUAAAALAAgAAAACAAUAAAADAAYAAAACAAAAAAADAAcAAAACAAEAAAADAAkAAAACAAIAAAACAAkAAAACAAIAAAACAAoAAAACAAUAAAABAAoAAAACAAUAAAABAAsAAAACAAUAAAAAAAsAAAACAAUAAAAAAAoAAAACAAUAAAAAAAkAAAABAAIAAAAAAAgAAAABAAEAAAAAAAcAAAABAAEAAAAAAAYAAAABAAEAAAAAAAUAAAAFAAAAAAAAAAQAAAACAAEAAAAAAAIAAAACAAUAAAAAAAEAAAACAAUAAAABAAEAAAACAAUAAAABAAIAAAACAAUAAAABAAQAAAACAAEAAAABAAUAAAACAAEAAAABAAYAAAACAAEAAAABAAcAAAACAAEAAAACAAcAAAACAAEAAAACAAYAAAAEAAEAAAACAAUAAAADAAEAAAADAAUAAAACAAUAAAADAAQAAAACAAUAAAAEAAIAAAACAAUAAAAEAAQAAAACAAUAAAAEAAUAAAACAAUAAAAFAAkAAAACAAIAAAAFAAoAAAACAAUAAAAFAAsAAAACAAUAAAAGAAsAAAACAAUAAAAHAAcAAAACAAEAAAAIAAcAAAACAAEAAAAKAAkAAAADAAIAAAAJAAoAAAACAAUAAAAEAAsAAAACAAUAAAADAAsAAAACAAUAAAASAAAAAAACAAUAAAASAAsAAAACAAUAAAARAAsAAAACAAUAAAAQAAsAAAACAAUAAAAPAAsAAAACAAUAAAAOAAsAAAACAAUAAAANAAsAAAACAAUAAAANAAgAAAACAAUAAAAPAAgAAAACAAUAAAAOAAgAAAACAAUAAAAOAAkAAAACAAUAAAANAAkAAAACAAUAAAANAAoAAAACAAUAAAAOAAoAAAACAAUAAAAPAAoAAAACAAUAAAAPAAkAAAACAAUAAAAQAAgAAAACAAUAAAAQAAkAAAACAAUAAAARAAkAAAACAAUAAAARAAgAAAACAAUAAAAQAAoAAAACAAUAAAARAAoAAAACAAUAAAASAAoAAAACAAUAAAASAAkAAAACAAUAAAASAAgAAAACAAUAAAASAAcAAAACAAUAAAARAAUAAAACAAUAAAARAAQAAAACAAUAAAARAAMAAAACAAUAAAARAAEAAAACAAUAAAASAAEAAAACAAUAAAASAAIAAAACAAUAAAASAAMAAAACAAUAAAASAAQAAAACAAUAAAASAAUAAAACAAUAAAASAAYAAAACAAUAAAARAAAAAAACAAUAAAAQAAAAAAACAAUAAAAPAAAAAAACAAUAAAAOAAAAAAACAAUAAAANAAAAAAACAAUAAAAMAAAAAAACAAUAAAALAAAAAAACAAUAAAAKAAAAAAADAAEAAAAJAAAAAAACAAEAAAAIAAAAAAACAAEAAAAGAAEAAAACAAUAAAAFAAEAAAACAAUAAAAEAAEAAAACAAUAAAADAAEAAAACAAUAAAADAAIAAAACAAUAAAACAAIAAAACAAUAAAACAAEAAAACAAUAAAACAAQAAAADAAEAAAABAAkAAAACAAIAAAACAAsAAAACAAUAAAAHAAkAAAACAAIAAAAEAAkAAAACAAIAAAAEAAoAAAACAAUAAAADAAoAAAACAAUAAAAIAAkAAAACAAIAAAAJAAkAAAACAAIAAAAGAAcAAAACAAEAAAAFAAQAAAACAAUAAAAGAAQAAAACAAUAAAAHAAMAAAABAAEAAAAIAAMAAAACAAEAAAAJAAMAAAACAAEAAAAKAAMAAAADAAEAAAALAAMAAAACAAUAAAAMAAMAAAACAAUAAAANAAMAAAACAAUAAAAOAAMAAAACAAUAAAAPAAMAAAACAAUAAAAQAAMAAAACAAUAAAAQAAQAAAACAAUAAAAPAAQAAAACAAUAAAAOAAQAAAACAAUAAAAMAAUAAAACAAUAAAALAAUAAAACAAUAAAAKAAUAAAADAAEAAAAQAAEAAAACAAUAAAALAAIAAAACAAUAAAAMAAIAAAACAAUAAAANAAIAAAACAAUAAAA=")
+tile_set = SubResource("TileSet_i7141")
+
+[node name="obstacles" type="TileMapLayer" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="0" unique_id=548559118 groups=["navigation_geometry"]]
+y_sort_enabled = true
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAMAAMAAQAKAAcAAAALAAsAAQAGAAcAAAARAAgAAQAIAAYAAAAPAAUAAQAGAAcAAAAEAAQAAQAAAAUAAAACAAoAAQAIAAYAAAAHAAoAAQAGAAcAAAANAAgAAQAAAAUAAAAQAAUAAQAAAAUAAAA=")
+tile_set = SubResource("TileSet_oo54l")
+
+[node name="Soldier" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="1" unique_id=806931362 instance=ExtResource("4_jtmcs")]
+position = Vector2(241, 29)
+
+[node name="Boar" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="2" unique_id=1670174903 instance=ExtResource("5_3lsws")]
+position = Vector2(105, 137)
+
+[node name="Trader" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="3" unique_id=230153707 instance=ExtResource("6_yywnm")]
+
+[node name="GreenPlantObject" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="4" unique_id=1696792690 instance=ExtResource("7_rny25")]
+position = Vector2(90, 17)
+
+[node name="BluePlantObject" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="5" unique_id=1722615571 instance=ExtResource("8_gc5je")]
+position = Vector2(251, 162)
+
+[node name="BluePlant" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="6" unique_id=1272857167 instance=ExtResource("9_yxm4g")]
+position = Vector2(204, 26)
+
+[node name="GreenPlant" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="7" unique_id=1436849044 instance=ExtResource("10_ues0t")]
+position = Vector2(71, 175)
+
+[node name="MagicPotion" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="8" unique_id=324370758 instance=ExtResource("11_0e0f6")]
+position = Vector2(149, 69)
+
+[node name="Sword" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="9" unique_id=1496939560 instance=ExtResource("12_68ntl")]
+position = Vector2(24, 111)
+
+[node name="Mushroom" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="10" unique_id=888411107 instance=ExtResource("13_jjsu1")]
+position = Vector2(40, 28)
+
+[node name="MeatBoar" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="11" unique_id=2057981968 instance=ExtResource("14_c1wn0")]
+position = Vector2(60, 114)
+
+[node name="BigRock" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="12" unique_id=718879724 instance=ExtResource("15_rm5ru")]
+position = Vector2(137, 24)
+
+[node name="Obstackle" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="13" unique_id=1377446890 instance=ExtResource("16_ocgkh")]
+position = Vector2(129, 227)
+
+[node name="EmpoweredObstacle" parent="y-sorted" parent_id_path=PackedInt32Array(845441042) index="14" unique_id=760976658 instance=ExtResource("17_6gyxr")]
+position = Vector2(71, 228)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." index="4" unique_id=1961777195]
+navigation_polygon = SubResource("NavigationPolygon_ctatt")
+
+[node name="ChudyPassage" parent="." index="5" unique_id=443045235 node_paths=PackedStringArray("allowed_players") instance=ExtResource("18_usygc")]
+position = Vector2(359, 235)
+allowed_players = [null]
+
+[node name="Exit" parent="ChudyPassage" index="1" unique_id=1846423000]
+position = Vector2(-56, 3)
+
+[node name="Arrival" parent="ChudyPassage/Exit" index="0" unique_id=2108988927]
+position = Vector2(0, 24)
+
+[node name="Passage" parent="." index="6" unique_id=818230339 node_paths=PackedStringArray("allowed_players") instance=ExtResource("18_usygc")]
+position = Vector2(269, 194)
+allowed_players = [null, null]
+
+[node name="Entrance" parent="Passage" index="0" unique_id=1335410972]
+position = Vector2(20, -9)
+
+[node name="DetectionArea" parent="Passage/Entrance" index="1" unique_id=1228401338]
+debug_color = Color(0.94907826, 0.18084496, 0.36754295, 0.41960785)
+
+[node name="Exit" parent="Passage" index="1" unique_id=1846423000]
+position = Vector2(3, 47)
+
+[node name="DetectionArea" parent="Passage/Exit" index="1" unique_id=1228401338]
+debug_color = Color(0.9472428, 0.18907836, 0.35732138, 0.41960785)
+
+[node name="GrubyPassage" parent="." index="7" unique_id=445184115 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("18_usygc")]
+position = Vector2(214, 172)
+transition = NodePath("TestTransition")
+allowed_players = [null]
+
+[node name="Exit" parent="GrubyPassage" index="1" unique_id=1846423000]
+position = Vector2(26, 86)
+
+[node name="TestTransition" type="Node" parent="GrubyPassage" index="2" unique_id=1129787663]
+script = ExtResource("19_jfpb5")
+
+[editable path="ChudyPassage"]
+[editable path="ChudyPassage/Exit"]
+[editable path="Passage"]
+[editable path="Passage/Entrance"]
+[editable path="Passage/Exit"]
+[editable path="GrubyPassage"]
+[editable path="GrubyPassage/Entrance"]
+[editable path="GrubyPassage/Exit"]

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://0iraun0yaldc"]
+
+[ext_resource type="Script" uid="uid://b78uaa6l8djgh" path="res://scripts/world.gd" id="1_2q6dc"]
+
+[node name="Level" type="Node2D" unique_id=898064687]
+script = ExtResource("1_2q6dc")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1208982729]
+
+[node name="y-sorted" type="Node2D" parent="." unique_id=845441042]
+y_sort_enabled = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1079485727]
+position = Vector2(28, 62)
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true

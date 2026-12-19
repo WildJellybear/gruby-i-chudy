@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c71umqqflifnc"]
+
+[ext_resource type="Script" uid="uid://b0yhoid6esbsr" path="res://globals/ui_manager.gd" id="1_27gjp"]
+[ext_resource type="PackedScene" uid="uid://4a6j3eymjjpp" path="res://scenes/ui/dialogue_box.tscn" id="2_u1its"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="3_80nxt"]
+[ext_resource type="PackedScene" uid="uid://36ljtbswcj15" path="res://scenes/ui/status_hud.tscn" id="4_7dauu"]
+[ext_resource type="PackedScene" uid="uid://b8dvhb10wr6hd" path="res://scenes/ui/status_hud_debug.tscn" id="5_6su52"]
+
+[node name="UiManager" type="Node" unique_id=935684737]
+script = ExtResource("1_27gjp")
+ui_scene_list = Array[PackedScene]([ExtResource("2_u1its"), ExtResource("3_80nxt"), ExtResource("4_7dauu"), ExtResource("5_6su52")])

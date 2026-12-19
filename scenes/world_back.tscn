@@ -1,32 +1,30 @@
-[gd_scene format=4 uid="uid://cyvmbtucfgbeo"]
+[gd_scene format=4 uid="uid://cs5at324yidk2"]
 
-[ext_resource type="Script" uid="uid://b78uaa6l8djgh" path="res://scripts/world.gd" id="1_lakw3"]
-[ext_resource type="Texture2D" uid="uid://ddk5yvls678c3" path="res://assets/plains.png" id="1_nnsk1"]
-[ext_resource type="PackedScene" uid="uid://b8dvhb10wr6hd" path="res://scenes/ui/status_hud_debug.tscn" id="2_7r4gi"]
-[ext_resource type="Texture2D" uid="uid://butirh43xryq1" path="res://assets/objects.png" id="2_rwgxs"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="3_pause"]
-[ext_resource type="PackedScene" uid="uid://dpo6lwj6y3c4n" path="res://scenes/enemies/soldier.tscn" id="4_qfnet"]
-[ext_resource type="PackedScene" uid="uid://clb06t7m4matc" path="res://scenes/chudy.tscn" id="6_7t5mc"]
-[ext_resource type="PackedScene" uid="uid://mxjek6p3gmwd" path="res://scenes/enemies/boar.tscn" id="6_qfnet"]
-[ext_resource type="PackedScene" uid="uid://38k1cso7ewx1" path="res://scenes/gruby.tscn" id="8_4mrxx"]
-[ext_resource type="PackedScene" uid="uid://dm2gv5n14vcts" path="res://scenes/npcs/trader.tscn" id="8_7r4gi"]
-[ext_resource type="PackedScene" uid="uid://4a6j3eymjjpp" path="res://scenes/dialogue_box.tscn" id="9_7r4gi"]
-[ext_resource type="PackedScene" uid="uid://do5j0e0od4osk" path="res://scenes/items/blue_plant.tscn" id="10_q5onr"]
-[ext_resource type="PackedScene" uid="uid://8u35qn0kufk7" path="res://scenes/plant_object/blue_plant_object.tscn" id="11_e3hyu"]
-[ext_resource type="PackedScene" uid="uid://dngh2jl0vwtmr" path="res://scenes/items/green_plant.tscn" id="11_jhx03"]
-[ext_resource type="PackedScene" uid="uid://82xnw8ub42su" path="res://scenes/plant_object/green_plant_object.tscn" id="11_q5onr"]
-[ext_resource type="PackedScene" uid="uid://bm3vt3cbcwj7x" path="res://scenes/items/magic_potion.tscn" id="12_o8fc1"]
-[ext_resource type="PackedScene" uid="uid://di8qgnhts00jg" path="res://scenes/items/sword.tscn" id="13_jhx03"]
-[ext_resource type="PackedScene" uid="uid://besxuogxokrl4" path="res://scenes/items/mushroom.tscn" id="14_dss4m"]
-[ext_resource type="PackedScene" uid="uid://bcw1hv2bqkwwe" path="res://scenes/items/meat_boar.tscn" id="15_7t5mc"]
-[ext_resource type="PackedScene" uid="uid://c8tfb5ton6gkb" path="res://scenes/items/big_rock.tscn" id="16_lakw3"]
-[ext_resource type="PackedScene" uid="uid://doq4ok5dj7lrj" path="res://scenes/map_objects/passage/passage.tscn" id="20_7iits"]
-[ext_resource type="PackedScene" uid="uid://dxqas1v8bqr0x" path="res://scenes/map_objects/obstacle.tscn" id="20_oo54l"]
-[ext_resource type="Script" uid="uid://d20dhvpi56cbb" path="res://scripts/map_objects/passage/test_transition.gd" id="21_7iits"]
-[ext_resource type="PackedScene" uid="uid://c5x44rl0gnqf" path="res://scenes/map_objects/empowered_obstacle.tscn" id="21_kpybi"]
+[ext_resource type="Script" uid="uid://b78uaa6l8djgh" path="res://scripts/world.gd" id="1_vhkrf"]
+[ext_resource type="PackedScene" uid="uid://b8dvhb10wr6hd" path="res://scenes/ui/status_hud_debug.tscn" id="2_id0o4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="3_af0j3"]
+[ext_resource type="Texture2D" uid="uid://ddk5yvls678c3" path="res://assets/plains.png" id="4_jrosv"]
+[ext_resource type="Texture2D" uid="uid://butirh43xryq1" path="res://assets/objects.png" id="5_omfhs"]
+[ext_resource type="PackedScene" uid="uid://dpo6lwj6y3c4n" path="res://scenes/enemies/soldier.tscn" id="6_xkpvk"]
+[ext_resource type="PackedScene" uid="uid://mxjek6p3gmwd" path="res://scenes/enemies/boar.tscn" id="7_yfna2"]
+[ext_resource type="PackedScene" uid="uid://dm2gv5n14vcts" path="res://scenes/npcs/trader.tscn" id="8_0t8t2"]
+[ext_resource type="PackedScene" uid="uid://4a6j3eymjjpp" path="res://scenes/ui/dialogue_box.tscn" id="9_1d7ku"]
+[ext_resource type="PackedScene" uid="uid://82xnw8ub42su" path="res://scenes/plant_object/green_plant_object.tscn" id="10_fm0nm"]
+[ext_resource type="PackedScene" uid="uid://8u35qn0kufk7" path="res://scenes/plant_object/blue_plant_object.tscn" id="11_oodx7"]
+[ext_resource type="PackedScene" uid="uid://do5j0e0od4osk" path="res://scenes/items/blue_plant.tscn" id="12_xx3lk"]
+[ext_resource type="PackedScene" uid="uid://dngh2jl0vwtmr" path="res://scenes/items/green_plant.tscn" id="13_2i0uj"]
+[ext_resource type="PackedScene" uid="uid://bm3vt3cbcwj7x" path="res://scenes/items/magic_potion.tscn" id="14_xre2w"]
+[ext_resource type="PackedScene" uid="uid://di8qgnhts00jg" path="res://scenes/items/sword.tscn" id="15_cpjco"]
+[ext_resource type="PackedScene" uid="uid://besxuogxokrl4" path="res://scenes/items/mushroom.tscn" id="16_vwc7o"]
+[ext_resource type="PackedScene" uid="uid://bcw1hv2bqkwwe" path="res://scenes/items/meat_boar.tscn" id="17_ftbnj"]
+[ext_resource type="PackedScene" uid="uid://c8tfb5ton6gkb" path="res://scenes/items/big_rock.tscn" id="18_m10d6"]
+[ext_resource type="PackedScene" uid="uid://dxqas1v8bqr0x" path="res://scenes/map_objects/obstacle.tscn" id="19_i0mv2"]
+[ext_resource type="PackedScene" uid="uid://c5x44rl0gnqf" path="res://scenes/map_objects/empowered_obstacle.tscn" id="20_qmalw"]
+[ext_resource type="PackedScene" uid="uid://doq4ok5dj7lrj" path="res://scenes/map_objects/passage/passage.tscn" id="21_kep5x"]
+[ext_resource type="Script" uid="uid://d20dhvpi56cbb" path="res://scripts/map_objects/passage/test_transition.gd" id="22_g3adg"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rwgxs"]
-texture = ExtResource("1_nnsk1")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vhkrf"]
+texture = ExtResource("4_jrosv")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -73,8 +71,8 @@ texture = ExtResource("1_nnsk1")
 2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 3:7/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4wyf3"]
-texture = ExtResource("2_rwgxs")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_id0o4"]
+texture = ExtResource("5_omfhs")
 0:0/0 = 0
 0:1/0 = 0
 5:0/0 = 0
@@ -100,8 +98,8 @@ texture = ExtResource("2_rwgxs")
 
 [sub_resource type="TileSet" id="TileSet_126ht"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_rwgxs")
-sources/1 = SubResource("TileSetAtlasSource_4wyf3")
+sources/0 = SubResource("TileSetAtlasSource_vhkrf")
+sources/1 = SubResource("TileSetAtlasSource_id0o4")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xrivr"]
 vertices = PackedVector2Array(217.72656, 87.25, 87.38281, 88.82031, 91.46875, 73.78906, 188.00781, 72, 212.97656, 72, 241.52344, 79.00781, 195.3125, 143.92188, 206.84375, 154.25, 202.70313, 176.6875, 177.50781, 175.00781, 142.72656, 169.15625, 138.70313, 160.6875, 328.0625, -8.8125, 329.9375, 236, 296.52344, 127.21094, 283.46875, 89.78906, 279.3828, 104.82031, 113.50781, 159.00781, 89.72656, 167.25, 56.523438, 159.21094, 62.84375, 90.25, 220.35156, 57.007813, 276.25, 79.10156, 248.63281, 79.10156, 153.72656, 183.25, 133.77344, 181.78906, 289.53906, 149.59375, 197.77344, 197.78906, 206.72656, 185.15625, 266.96094, 148.20313, 178.21875, 59.007813, 84.25, 63.101563, 266.96094, 129.25, 254.82813, 106.25, 235.46875, 137.78906, 231.38281, 152.82031, 250.32031, 102.203125, 228.25, 127.10156, 235.20313, 102.78125, 248.5, 79.46875, 49.539063, 181.59375, 212.46875, 45.0625, -45.0625, -0.171875, 187.6875, 43.59375, 56.601563, 63.101563, -46.9375, 236, 171.20313, 198.77344, 107.203125, 182.77344, 26.960938, 180.20313, 26.960938, 161.25, 200.60156, 127.10156, 51.3125, 79.921875)
@@ -113,12 +111,12 @@ source_geometry_mode = 2
 source_geometry_group_name = &"navigation_geometry"
 agent_radius = 12.0
 
-[node name="world" type="Node2D" unique_id=2060937464]
-script = ExtResource("1_lakw3")
+[node name="world" type="Node2D" unique_id=1776242458]
+script = ExtResource("1_vhkrf")
 
-[node name="StatusHUDDebug" parent="." unique_id=61299330 instance=ExtResource("2_7r4gi")]
+[node name="StatusHUDDebug" parent="." unique_id=61299330 instance=ExtResource("2_id0o4")]
 
-[node name="PauseMenu" parent="." unique_id=1346771401 instance=ExtResource("3_pause")]
+[node name="PauseMenu" parent="." unique_id=1346771401 instance=ExtResource("3_af0j3")]
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1976496549]
 tile_set = SubResource("TileSet_126ht")
@@ -144,67 +142,56 @@ use_parent_material = true
 tile_map_data = PackedByteArray("AAAMAAMAAQAKAAcAAAALAAsAAQAGAAcAAAARAAgAAQAIAAYAAAAPAAUAAQAGAAcAAAAEAAQAAQAAAAUAAAACAAoAAQAIAAYAAAAHAAoAAQAGAAcAAAANAAgAAQAAAAUAAAAQAAUAAQAAAAUAAAA=")
 tile_set = SubResource("TileSet_126ht")
 
-[node name="Soldier" parent="y-sorted" unique_id=806931362 instance=ExtResource("4_qfnet")]
+[node name="Soldier" parent="y-sorted" unique_id=806931362 instance=ExtResource("6_xkpvk")]
 position = Vector2(241, 29)
 
-[node name="Boar" parent="y-sorted" unique_id=1670174903 instance=ExtResource("6_qfnet")]
+[node name="Boar" parent="y-sorted" unique_id=1670174903 instance=ExtResource("7_yfna2")]
 position = Vector2(105, 137)
 
-[node name="gruby" parent="y-sorted" unique_id=1708005997 instance=ExtResource("8_4mrxx")]
-position = Vector2(28, 71)
-start_active = true
+[node name="Trader" parent="y-sorted" unique_id=230153707 instance=ExtResource("8_0t8t2")]
 
-[node name="Camera2D" type="Camera2D" parent="y-sorted" unique_id=1507211015]
-position = Vector2(28, 62)
-zoom = Vector2(3, 3)
-position_smoothing_enabled = true
+[node name="DialogueBox" parent="y-sorted" unique_id=40921944 instance=ExtResource("9_1d7ku")]
 
-[node name="chudy" parent="y-sorted" unique_id=1932053902 instance=ExtResource("6_7t5mc")]
-
-[node name="Trader" parent="y-sorted" unique_id=230153707 instance=ExtResource("8_7r4gi")]
-
-[node name="DialogueBox" parent="y-sorted" unique_id=40921944 instance=ExtResource("9_7r4gi")]
-
-[node name="GreenPlantObject" parent="y-sorted" unique_id=1696792690 instance=ExtResource("11_q5onr")]
+[node name="GreenPlantObject" parent="y-sorted" unique_id=1696792690 instance=ExtResource("10_fm0nm")]
 position = Vector2(90, 17)
 
-[node name="BluePlantObject" parent="y-sorted" unique_id=1405234243 instance=ExtResource("11_e3hyu")]
+[node name="BluePlantObject" parent="y-sorted" unique_id=1405234243 instance=ExtResource("11_oodx7")]
 position = Vector2(251, 162)
 
-[node name="BluePlant" parent="y-sorted" unique_id=1272857167 instance=ExtResource("10_q5onr")]
+[node name="BluePlant" parent="y-sorted" unique_id=1272857167 instance=ExtResource("12_xx3lk")]
 position = Vector2(204, 26)
 
-[node name="GreenPlant" parent="y-sorted" unique_id=17348897 instance=ExtResource("11_jhx03")]
+[node name="GreenPlant" parent="y-sorted" unique_id=17348897 instance=ExtResource("13_2i0uj")]
 position = Vector2(71, 175)
 
-[node name="MagicPotion" parent="y-sorted" unique_id=1805802606 instance=ExtResource("12_o8fc1")]
+[node name="MagicPotion" parent="y-sorted" unique_id=1805802606 instance=ExtResource("14_xre2w")]
 position = Vector2(149, 69)
 
-[node name="Sword" parent="y-sorted" unique_id=864437027 instance=ExtResource("13_jhx03")]
+[node name="Sword" parent="y-sorted" unique_id=864437027 instance=ExtResource("15_cpjco")]
 position = Vector2(24, 111)
 
-[node name="Mushroom" parent="y-sorted" unique_id=1066344757 instance=ExtResource("14_dss4m")]
+[node name="Mushroom" parent="y-sorted" unique_id=1066344757 instance=ExtResource("16_vwc7o")]
 position = Vector2(40, 28)
 
-[node name="MeatBoar" parent="y-sorted" unique_id=545484568 instance=ExtResource("15_7t5mc")]
+[node name="MeatBoar" parent="y-sorted" unique_id=545484568 instance=ExtResource("17_ftbnj")]
 position = Vector2(60, 114)
 
-[node name="BigRock" parent="y-sorted" unique_id=355678665 instance=ExtResource("16_lakw3")]
+[node name="BigRock" parent="y-sorted" unique_id=355678665 instance=ExtResource("18_m10d6")]
 position = Vector2(137, 24)
 
-[node name="Obstackle" parent="y-sorted" unique_id=1377446890 instance=ExtResource("20_oo54l")]
+[node name="Obstackle" parent="y-sorted" unique_id=1377446890 instance=ExtResource("19_i0mv2")]
 position = Vector2(129, 227)
 
-[node name="EmpoweredObstacle" parent="y-sorted" unique_id=70167778 instance=ExtResource("21_kpybi")]
+[node name="EmpoweredObstacle" parent="y-sorted" unique_id=70167778 instance=ExtResource("20_qmalw")]
 position = Vector2(71, 228)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1513418727]
 navigation_polygon = SubResource("NavigationPolygon_xrivr")
 
-[node name="ChudyPassage" parent="." unique_id=443045235 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("20_7iits")]
+[node name="ChudyPassage" parent="." unique_id=443045235 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("21_kep5x")]
 position = Vector2(359, 235)
 transition = NodePath("../GrubyPassage/TestTransition")
-allowed_players = [NodePath("../y-sorted/chudy")]
+allowed_players = [null]
 
 [node name="Exit" parent="ChudyPassage" index="1" unique_id=1846423000]
 position = Vector2(-56, 3)
@@ -212,10 +199,10 @@ position = Vector2(-56, 3)
 [node name="Arrival" parent="ChudyPassage/Exit" index="0" unique_id=2108988927]
 position = Vector2(0, 24)
 
-[node name="Passage" parent="." unique_id=1582379660 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("20_7iits")]
+[node name="Passage" parent="." unique_id=1582379660 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("21_kep5x")]
 position = Vector2(269, 194)
 transition = NodePath("../GrubyPassage/TestTransition")
-allowed_players = [NodePath("../y-sorted/chudy"), NodePath("../y-sorted/gruby")]
+allowed_players = [null, null]
 
 [node name="Entrance" parent="Passage" index="0" unique_id=1335410972]
 position = Vector2(20, -9)
@@ -229,16 +216,24 @@ position = Vector2(3, 47)
 [node name="DetectionArea" parent="Passage/Exit" index="1" unique_id=1228401338]
 debug_color = Color(0.9472428, 0.18907836, 0.35732138, 0.41960785)
 
-[node name="GrubyPassage" parent="." unique_id=1635469661 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("20_7iits")]
+[node name="GrubyPassage" parent="." unique_id=1635469661 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("21_kep5x")]
 position = Vector2(214, 172)
 transition = NodePath("TestTransition")
-allowed_players = [NodePath("../y-sorted/gruby")]
+allowed_players = [null]
 
 [node name="Exit" parent="GrubyPassage" index="1" unique_id=1846423000]
 position = Vector2(26, 86)
 
 [node name="TestTransition" type="Node" parent="GrubyPassage" unique_id=117632923]
-script = ExtResource("21_7iits")
+script = ExtResource("22_g3adg")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=5608349]
+position = Vector2(17, 167)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1507211015]
+position = Vector2(28, 62)
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
 
 [editable path="ChudyPassage"]
 [editable path="ChudyPassage/Exit"]

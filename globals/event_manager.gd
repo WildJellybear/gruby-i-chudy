@@ -33,6 +33,7 @@ signal start_player_chase(enemy: Enemy)
 ## on currently chasing enemies
 signal stop_player_chase(enemy: Enemy)
 
+############ Items ###########
 ## Emitted by the Inventory autoload when the full inventory UI is opened or closed.
 signal inventory_toggled(is_open: bool)
 
@@ -45,6 +46,8 @@ signal item_picked_up(item: InventoryItemData)
 
 ## Emitted by the Inventory autoload when an item is dropped into the world.
 signal item_dropped(item: InventoryItemData)
+
+########## Character state ###########
 
 ## Emitted by the Enemy instance
 ## when it's health drops to 0.
@@ -71,12 +74,16 @@ signal gruby_starving(gruby: Player)
 ## Listened by StatusHUD
 signal player_health_changed(player: Player, value: float, max_value: float)
 
+########### Pause/Start #########
+
 ## Emitted by the Game autoload
 ## when the SceneTree becomes paused or unpaused.
 ##
 ## May be listened to by objects which react to the game being paused
 ## (e.g. music, animations).
 signal pause_changed(is_paused: bool)
+
+######## Passage ##########
 
 ## Emitted by Passage instance
 ## when player enters exclusive area (uses exclusive passage)
@@ -101,3 +108,23 @@ signal travel_started(player: Player)
 ## 
 ## Listened by game manager
 signal travel_finished(player: Player)
+
+########## Navigation #########
+
+## Emitted by NavigationManager
+## When player is spawned in another level
+##
+## Lisntened by GameManager
+signal player_spawned(position: Vector2)
+
+## Emitted by NavigationManager
+## before changing level
+##
+## Listened by UIManager
+signal level_changing()
+
+## Emitted by NavigationManager
+## after changing level
+##
+## Listened by UIManager
+signal level_changed()

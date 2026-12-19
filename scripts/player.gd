@@ -259,3 +259,14 @@ func apply_magic_potion() -> void:
 ## Ends buff from magic potion, implemented by gruby and chudy accordingly
 func end_magic_potion() -> void:
 	is_buffed = false
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_PREDELETE:
+			print("Player PREDELETE (being freed)")
+			print_stack()
+		NOTIFICATION_PARENTED:
+			print("Player parented to: ", get_parent())
+		NOTIFICATION_UNPARENTED:
+			print("Player unparented")
+			print_stack()
