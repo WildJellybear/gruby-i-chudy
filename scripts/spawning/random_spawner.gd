@@ -1,7 +1,27 @@
 @tool
 extends Node2D
 class_name RandomSpawner
+## Reusable spawner that places Node2D-based objects at randomly selected 
+## legal positions.
+##
+## Usage:
+## 1. Place instance of random_spawner.tscn in the world under a Y-sorted node.
+## 2. Enable Editable Children on the instance.
+## 3. Add Marker2D nodes to SpawnPoints and place them on the map.
+##		These will be the legal spawning positions.
+## 4. Configure the spawn mode in the Inspector:
+##    - LITE: Select scenes and the total number of random objects.
+##    - PLUS: Select scenes and specify the exact amount of each.
+## 5. Make sure there are enough markers for all requested objects!
+##
+## Each instance has its own independent set of legal positions.
+## Each marker is used at most once per spawn operation.
+## Invalid configurations prevent spawning and raise an error.
+## Objects are spawned automatically on ready if Spawn On Ready is enabled.
 
+
+## LITE randomly selects object types from a shared pool
+## PLUS spawns an exact amount of each configured object type
 enum SpawnMode {
 	LITE,
 	PLUS
@@ -14,12 +34,12 @@ enum SpawnMode {
 @export_range(0, 1000, 1, "or_greater") var spawn_count: int = 1
 
 @export_group("Plus")
+## Each scene is associated with its required spawn amount.
 @export var spawn_entries: Dictionary[PackedScene, int] = {}
 
 @export_group("General")
 @export var spawn_on_ready: bool = true
 
-@onready var spawn_points: Node2D = $SpawnPoints
 @onready var spawned_objects: Node2D = $SpawnedObjects
 
 var _last_warnings: PackedStringArray = []
@@ -30,6 +50,7 @@ func _ready() -> void:
 		update_configuration_warnings()
 		return
 
+	# Configuration warnings only need to be refreshed in the editor.
 	set_process(false)
 
 	if spawn_on_ready:
@@ -47,63 +68,77 @@ func _process(_delta: float) -> void:
 		update_configuration_warnings()
 
 
-## Spawns objects at randomly selected legal positions
+## Spawns configured objects at randomly selected legal positions.
 func spawn_random_objects() -> void:
 	if Engine.is_editor_hint():
+		return
+
+	# Validate the entire configuration before spawning any objects
+	var errors: PackedStringArray = _get_configuration_errors()
+
+	if not errors.is_empty():
+		var message: String = "%s:\n%s" % [
+			name,
+			"\n".join(errors)
+		]
+
+		push_error(message)
+		assert(false, message)
 		return
 
 	var available_points: Array[Marker2D] = get_spawn_points()
 	var scenes: Array[PackedScene] = _get_scenes_to_spawn()
 
-	if scenes.size() > available_points.size():
-		push_warning(
-			"%s: Requested %d objects, but only %d spawn points exist."
-			% [name, scenes.size(), available_points.size()]
-		)
-
-		if spawn_mode == SpawnMode.PLUS:
-			return
-
 	available_points.shuffle()
+
+	# Randomize object order, especially for PLUS mode,
+	# where the initial scene list is grouped by object type.
 	scenes.shuffle()
 
-	var amount: int = mini(
-		scenes.size(), available_points.size()
-	)
+	var instances: Array[Node2D] = []
 
-	for i in range(amount):
-		_spawn_object(scenes[i], available_points[i])
+	for scene in scenes:
+		var instance: Node = scene.instantiate()
+
+		if not instance is Node2D:
+			if instance != null:
+				instance.free()
+
+			for prepared_instance in instances:
+				prepared_instance.free()
+
+			var message: String = (
+				"%s: Spawned scene must have a Node2D root."
+				% name
+			)
+
+			push_error(message)
+			assert(false, message)
+			return
+
+		instances.append(instance as Node2D)
+
+	for i in range(instances.size()):
+		_spawn_object(instances[i], available_points[i])
 
 
-## Builds the list of scenes according to the selected mode
+## Builds a common scene list for both spawning modes.
 func _get_scenes_to_spawn() -> Array[PackedScene]:
 	var scenes: Array[PackedScene] = []
 
 	match spawn_mode:
 		SpawnMode.LITE:
-			var valid_scenes: Array[PackedScene] = []
-
-			for scene in spawnable_scenes:
-				if scene != null:
-					valid_scenes.append(scene)
-
-			if valid_scenes.is_empty():
-				return scenes
-
+			# Random selection is performed with replacement.
+			# The same scene may be selected multiple times.
 			for i in range(spawn_count):
-				var scene: PackedScene = valid_scenes.pick_random()
+				var scene: PackedScene = spawnable_scenes.pick_random()
 				scenes.append(scene)
 
 		SpawnMode.PLUS:
+			# Add each scene exactly as many times as requested.
+			# Only the positions are randomized in this mode.
 			for scene: PackedScene in spawn_entries:
 				var amount: int = spawn_entries[scene]
-
-				if scene == null or amount <= 0:
-					push_warning(
-						"%s: Invalid spawn entry." % name
-					)
-					scenes.clear()
-					return scenes
 
 				for i in range(amount):
 					scenes.append(scene)
@@ -111,32 +146,30 @@ func _get_scenes_to_spawn() -> Array[PackedScene]:
 	return scenes
 
 
-## Instantiates a scene at the selected spawn point
-func _spawn_object(scene: PackedScene, point: Marker2D) -> void:
-	var instance: Node = scene.instantiate()
-
-	if not instance is Node2D:
-		instance.free()
-		push_warning("Spawned object must be Node2D.")
-		return
-
-	var object: Node2D = instance as Node2D
-
+## Places a prepared object at the selected legal position.
+func _spawn_object(object: Node2D, point: Marker2D) -> void:
+	# Convert the marker's global position into the parent's
+	# local coordinate system to support transformed spawners.
 	object.position = spawned_objects.to_local(
 		point.global_position
 	)
 
+	# Force readable names to make debugging spawned objects easier
 	spawned_objects.add_child(object, true)
 
 
-## Returns all legal spawn positions
+## Returns all legal positions belonging to this spawner.
 func get_spawn_points() -> Array[Marker2D]:
 	var points: Array[Marker2D] = []
 	var container: Node2D = get_node_or_null("SpawnPoints") as Node2D
 
+	# This function is also used by editor validation, which may
+	# run before the spawner's @onready variables are initialized.
 	if container == null:
 		return points
 
+	# Only direct Marker2D children represent legal spawn positions
+	# Other nodes inside the container are intentionally ignored
 	for child in container.get_children():
 		if child is Marker2D:
 			points.append(child)
@@ -144,7 +177,7 @@ func get_spawn_points() -> Array[Marker2D]:
 	return points
 
 
-## Returns the requested number of objects.
+## Returns the total number of requested objects.
 func _get_requested_count() -> int:
 	if spawn_mode == SpawnMode.LITE:
 		return spawn_count
@@ -152,58 +185,63 @@ func _get_requested_count() -> int:
 	var total: int = 0
 
 	for amount: int in spawn_entries.values():
+		# Invalid negative amounts are reported separately.
+		# They must not reduce the total number of required points.
 		total += maxi(amount, 0)
 
 	return total
 
 
-## Displays configuration problems in the editor.
-func _get_configuration_warnings() -> PackedStringArray:
-	var warnings: PackedStringArray = []
+## Validates the configuration independently of the execution context.
+func _get_configuration_errors() -> PackedStringArray:
+	var errors: PackedStringArray = []
 
-	if not has_node("SpawnPoints"):
-		warnings.append("Missing SpawnPoints node.")
+	if not get_node_or_null("SpawnPoints") is Node2D:
+		errors.append("Missing or invalid SpawnPoints node.")
 
-	if not has_node("SpawnedObjects"):
-		warnings.append("Missing SpawnedObjects node.")
-
-	var point_count: int = get_spawn_points().size()
-	var requested_count: int = _get_requested_count()
-
-	if requested_count > point_count:
-		warnings.append(
-			"Requested %d objects, but only %d spawn points exist."
-			% [requested_count, point_count]
-		)
-
-		if spawn_mode == SpawnMode.PLUS:
-			warnings.append(
-				"PLUS mode will not spawn objects until enough points exist."
-			)
+	if not get_node_or_null("SpawnedObjects") is Node2D:
+		errors.append("Missing or invalid SpawnedObjects node.")
 
 	match spawn_mode:
 		SpawnMode.LITE:
-			if spawnable_scenes.is_empty():
-				warnings.append("No spawnable scenes configured.")
+			if spawn_count < 0:
+				errors.append("Spawn Count cannot be negative.")
+
+			# An empty pool is valid when no objects are requested.
+			if spawn_count > 0 and spawnable_scenes.is_empty():
+				errors.append("No spawnable scenes configured.")
 
 			for scene in spawnable_scenes:
 				if scene == null:
-					warnings.append("Empty scene in Spawnable Scenes.")
+					errors.append("Empty scene in Spawnable Scenes.")
 					break
 
 		SpawnMode.PLUS:
-			if spawn_entries.is_empty():
-				warnings.append("No spawn entries configured.")
-
 			for scene: PackedScene in spawn_entries:
 				if scene == null:
-					warnings.append("Empty scene in Spawn Entries.")
-					break
+					errors.append("Empty scene in Spawn Entries.")
 
 				var amount: int = spawn_entries[scene]
 
 				if amount <= 0:
-					warnings.append("Spawn amount must be positive.")
-					break
+					errors.append("Spawn amount must be positive.")
 
-	return warnings
+	# Both modes require enough legal positions to fulfill
+	# the entire request without reusing any marker
+	var point_count: int = get_spawn_points().size()
+	var requested_count: int = _get_requested_count()
+
+	if requested_count > point_count:
+		errors.append(
+			"Requested %d objects, but only %d spawn points exist."
+			% [requested_count, point_count]
+		)
+
+	return errors
+
+
+## Exposes configuration errors through Godot's editor warning system.
+func _get_configuration_warnings() -> PackedStringArray:
+	# Use the same validation rules in the editor and at runtime
+	# to avoid inconsistent behavior between the two environments
+	return _get_configuration_errors()

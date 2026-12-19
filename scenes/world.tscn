@@ -200,12 +200,11 @@ position = Vector2(129, 227)
 position = Vector2(71, 228)
 
 [node name="MushroomSpawner" parent="y-sorted" unique_id=559916560 instance=ExtResource("23_xgqkh")]
-spawn_mode = 1
-spawnable_scenes = Array[PackedScene]([ExtResource("14_dss4m"), ExtResource("15_7t5mc")])
-spawn_count = 2
+spawnable_scenes = Array[PackedScene]([ExtResource("14_dss4m"), ExtResource("15_7t5mc"), ExtResource("6_qfnet")])
+spawn_count = 3
 spawn_entries = Dictionary[PackedScene, int]({
 ExtResource("14_dss4m"): 1,
-ExtResource("15_7t5mc"): 5
+ExtResource("15_7t5mc"): 3
 })
 
 [node name="Marker2D" type="Marker2D" parent="y-sorted/MushroomSpawner/SpawnPoints" parent_id_path=PackedInt32Array(559916560, 2098046089) index="0" unique_id=1064668599]
