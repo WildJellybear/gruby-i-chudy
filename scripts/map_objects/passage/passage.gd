@@ -9,8 +9,8 @@ extends Node2D
 ## Actions called when using passage
 ## Use for e.g. calling proper animations
 @export var transition: PassageTransition
-## Players who can use passage
-@export var allowed_players: Array[Player]
+## Players who can use passage (type cannot be player, wouldn't work in inspector)
+@export var allowed_types: Array[Script]
 ## Information if this is entrance/exit to exclusive area
 @export var exclusive_area_entrance: bool = true
 
@@ -19,8 +19,8 @@ extends Node2D
 var busy := false
 
 func _ready() -> void:
-	entrance.allowed_players = allowed_players
-	exit.allowed_players = allowed_players
+	entrance.allowed_types = allowed_types
+	exit.allowed_types = allowed_types
 
 ## Calls transition events before and after travel
 ## Travel is done as teleportation

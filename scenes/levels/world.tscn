@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://c5x44rl0gnqf" path="res://scenes/map_objects/empowered_obstacle.tscn" id="17_6gyxr"]
 [ext_resource type="PackedScene" uid="uid://doq4ok5dj7lrj" path="res://scenes/map_objects/passage/passage.tscn" id="18_usygc"]
 [ext_resource type="Script" uid="uid://d20dhvpi56cbb" path="res://scripts/map_objects/passage/test_transition.gd" id="19_jfpb5"]
+[ext_resource type="Script" uid="uid://cnnem564avqbc" path="res://scripts/chudy.gd" id="19_jtmcs"]
+[ext_resource type="Script" uid="uid://cilhttxbujkwp" path="res://scripts/gruby.gd" id="21_3lsws"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_71j4m"]
 texture = ExtResource("2_px3xn")
@@ -254,9 +256,10 @@ position = Vector2(71, 228)
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." index="4" unique_id=1961777195]
 navigation_polygon = SubResource("NavigationPolygon_ctatt")
 
-[node name="ChudyPassage" parent="." index="5" unique_id=443045235 node_paths=PackedStringArray("allowed_players") instance=ExtResource("18_usygc")]
+[node name="ChudyPassage" parent="." index="5" unique_id=443045235 node_paths=PackedStringArray("transition") instance=ExtResource("18_usygc")]
 position = Vector2(359, 235)
-allowed_players = [null]
+transition = NodePath("../GrubyPassage/TestTransition")
+allowed_types = Array[Script]([ExtResource("19_jtmcs")])
 
 [node name="Exit" parent="ChudyPassage" index="1" unique_id=1846423000]
 position = Vector2(-56, 3)
@@ -264,9 +267,10 @@ position = Vector2(-56, 3)
 [node name="Arrival" parent="ChudyPassage/Exit" index="0" unique_id=2108988927]
 position = Vector2(0, 24)
 
-[node name="Passage" parent="." index="6" unique_id=818230339 node_paths=PackedStringArray("allowed_players") instance=ExtResource("18_usygc")]
+[node name="Passage" parent="." index="6" unique_id=818230339 node_paths=PackedStringArray("transition") instance=ExtResource("18_usygc")]
 position = Vector2(269, 194)
-allowed_players = [null, null]
+transition = NodePath("../GrubyPassage/TestTransition")
+allowed_types = Array[Script]([ExtResource("21_3lsws"), ExtResource("19_jtmcs")])
 
 [node name="Entrance" parent="Passage" index="0" unique_id=1335410972]
 position = Vector2(20, -9)
@@ -280,10 +284,10 @@ position = Vector2(3, 47)
 [node name="DetectionArea" parent="Passage/Exit" index="1" unique_id=1228401338]
 debug_color = Color(0.9472428, 0.18907836, 0.35732138, 0.41960785)
 
-[node name="GrubyPassage" parent="." index="7" unique_id=445184115 node_paths=PackedStringArray("transition", "allowed_players") instance=ExtResource("18_usygc")]
+[node name="GrubyPassage" parent="." index="7" unique_id=445184115 node_paths=PackedStringArray("transition") instance=ExtResource("18_usygc")]
 position = Vector2(214, 172)
 transition = NodePath("TestTransition")
-allowed_players = [null]
+allowed_types = Array[Script]([ExtResource("21_3lsws")])
 
 [node name="Exit" parent="GrubyPassage" index="1" unique_id=1846423000]
 position = Vector2(26, 86)
