@@ -203,7 +203,7 @@ func drop_selected_item() -> void:
 	if drop_dir == Vector2.ZERO:
 		drop_dir = Vector2.DOWN
 
-	active_player.get_parent().add_child(instance)
+	active_player.get_parent().add_child(instance, true)
 	instance.global_position = active_player.global_position + drop_dir * DROP_DISTANCE
 
 	slot.remove_one()
