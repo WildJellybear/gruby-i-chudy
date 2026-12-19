@@ -30,7 +30,7 @@ func _ready():
 	gruby.add_collision_exception_with(chudy)
 	chudy.add_collision_exception_with(gruby)
 	
-	NavigationManager.go_to_level("test")
+	NavigationManager.go_to_level("tutorial")
 
 ## Handles input responsible for switching between characters.
 func _input(event: InputEvent) -> void:
