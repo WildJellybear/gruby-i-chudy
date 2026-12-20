@@ -33,11 +33,16 @@ func switch_level(new_level: PackedScene) -> void:
 		print_stack()
 		return
 	
-	var inst := new_level.instantiate()
+	if new_level == null:
+		push_error("Cannot load an empty level scene")
+		return
+
+	var inst: Node = new_level.instantiate()
 	var level := inst as Level
 	if level == null:
 		push_error("Scene root is not a Level")
-		inst.free()
+		if is_instance_valid(inst):
+			inst.free()
 		return
 	
 	level_change_in_progress = true
@@ -49,6 +54,7 @@ func switch_level(new_level: PackedScene) -> void:
 	if err != Error.OK:
 		push_error("Changing level failed: ", err)
 		attatch_players()
+		level_change_in_progress = false
 		Events.level_changing_cancelled.emit()
 		return
 		
