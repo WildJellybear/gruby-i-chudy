@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://d20dhvpi56cbb" path="res://scripts/map_objects/passage/test_transition.gd" id="19_jfpb5"]
 [ext_resource type="Script" uid="uid://cnnem564avqbc" path="res://scripts/chudy.gd" id="19_jtmcs"]
 [ext_resource type="Script" uid="uid://cilhttxbujkwp" path="res://scripts/gruby.gd" id="21_3lsws"]
+[ext_resource type="PackedScene" uid="uid://c8vhykrseuooh" path="res://scenes/spawning/random_spawner.tscn" id="23_xgqkh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_71j4m"]
 texture = ExtResource("2_px3xn")
@@ -256,6 +257,29 @@ position = Vector2(71, 228)
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." index="4" unique_id=1961777195]
 navigation_polygon = SubResource("NavigationPolygon_ctatt")
 
+[node name="MushroomSpawner" parent="y-sorted" unique_id=559916560 instance=ExtResource("23_xgqkh")]
+spawnable_scenes = Array[PackedScene]([ExtResource("13_jjsu1"), ExtResource("14_c1wn0"), ExtResource("5_3lsws")])
+spawn_count = 3
+spawn_entries = Dictionary[PackedScene, int]({
+ExtResource("13_jjsu1"): 1,
+ExtResource("14_c1wn0"): 3
+})
+
+[node name="Marker2D" type="Marker2D" parent="y-sorted/MushroomSpawner/SpawnPoints" parent_id_path=PackedInt32Array(559916560, 2098046089) index="0" unique_id=1064668599]
+position = Vector2(-68, -19)
+
+[node name="Marker2D2" type="Marker2D" parent="y-sorted/MushroomSpawner/SpawnPoints" parent_id_path=PackedInt32Array(559916560, 2098046089) index="1" unique_id=401524570]
+position = Vector2(-85, 1)
+
+[node name="Marker2D3" type="Marker2D" parent="y-sorted/MushroomSpawner/SpawnPoints" parent_id_path=PackedInt32Array(559916560, 2098046089) index="2" unique_id=148034597]
+position = Vector2(-97, 23)
+
+[node name="Marker2D4" type="Marker2D" parent="y-sorted/MushroomSpawner/SpawnPoints" parent_id_path=PackedInt32Array(559916560, 2098046089) index="3" unique_id=66607743]
+position = Vector2(-83, 44)
+
+[node name="Marker2D5" type="Marker2D" parent="y-sorted/MushroomSpawner/SpawnPoints" parent_id_path=PackedInt32Array(559916560, 2098046089) index="4" unique_id=53842849]
+position = Vector2(-68, 55)
+
 [node name="ChudyPassage" parent="." index="5" unique_id=443045235 node_paths=PackedStringArray("transition") instance=ExtResource("18_usygc")]
 position = Vector2(359, 235)
 transition = NodePath("../GrubyPassage/TestTransition")
@@ -295,6 +319,7 @@ position = Vector2(26, 86)
 [node name="TestTransition" type="Node" parent="GrubyPassage" index="2" unique_id=1129787663]
 script = ExtResource("19_jfpb5")
 
+[editable path="y-sorted/MushroomSpawner"]
 [editable path="ChudyPassage"]
 [editable path="ChudyPassage/Exit"]
 [editable path="Passage"]
