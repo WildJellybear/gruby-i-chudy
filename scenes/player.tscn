@@ -69,6 +69,7 @@ metadata/_custom_type_script = "uid://b73bts5xgu4vq"
 
 [node name="player" type="CharacterBody2D" unique_id=1932053902 groups=["player"]]
 y_sort_enabled = true
+motion_mode = 1
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_g2els")
