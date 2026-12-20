@@ -5,6 +5,7 @@ extends Node2D
 @onready var camera: Camera2D = $"Camera2D"
 ## Spawn location of player on level load
 @onready var spawn_point: Marker2D = $SpawnPoint
+@onready var y_sorted: Node2D = $"y-sorted"
 
 ## Determines how quickly the camera follows the active character.
 @export var camera_smoothing: float = 5.0

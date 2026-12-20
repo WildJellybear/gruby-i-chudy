@@ -5,6 +5,8 @@ extends Node
 const test_map: PackedScene = preload("res://scenes/levels/world.tscn")
 const tutorial_map: PackedScene = preload("res://scenes/levels/tutorial_world.tscn")
 
+var level_change_in_progress: bool = false
+
 ## Changes level to one with given tag
 func go_to_level(level_tag: String) -> void:
 	var scene_to_load: PackedScene
@@ -14,21 +16,46 @@ func go_to_level(level_tag: String) -> void:
 			scene_to_load = test_map
 		"tutorial":
 			scene_to_load = tutorial_map
+	
+	if scene_to_load == null:
+		push_error("Unknown level tag: %s" % level_tag)
+		return
 			
-	if scene_to_load:
-		switch_level(scene_to_load)
+	switch_level(scene_to_load)
 		
 func trigger_player_spawned(position: Vector2) -> void:
 	Events.player_spawned.emit(position)
 	
 ## Changes current level to new one without deleting player - it is moved
 func switch_level(new_level: PackedScene) -> void:
+	if level_change_in_progress:
+		push_error("Attempted two level changes at once")
+		print_stack()
+		return
+	
+	var inst := new_level.instantiate()
+	var level := inst as Level
+	if level == null:
+		push_error("Scene root is not a Level")
+		inst.free()
+		return
+	
+	level_change_in_progress = true
 	Events.level_changing.emit()
 	detach_players()
-	get_tree().change_scene_to_packed(new_level)
+	
+	var err: Error = get_tree().change_scene_to_node(level)
+	
+	if err != Error.OK:
+		push_error("Changing level failed: ", err)
+		attatch_players()
+		Events.level_changing_cancelled.emit()
+		return
+		
 	await get_tree().scene_changed
-	Events.level_changed.emit()
 	attatch_players()
+	Events.level_changed.emit()
+	level_change_in_progress = false
 
 ## Detatches player from current scene if it belongs to one
 func detach_players() -> void:
@@ -41,5 +68,10 @@ func detach_players() -> void:
 		
 ## Attatches player to current scene
 func attatch_players() -> void:
-	get_tree().current_scene.add_child(Game.gruby)
-	get_tree().current_scene.add_child(Game.chudy)
+	var curr_level: Level = get_tree().current_scene as Level
+	if not curr_level:
+		push_error("Current scene is not a Level")
+		return
+	
+	curr_level.y_sorted.add_child(Game.chudy)
+	curr_level.y_sorted.add_child(Game.gruby)

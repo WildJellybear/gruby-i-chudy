@@ -4,6 +4,12 @@ var player: Player = null:
 	set(p):
 		if player == p:
 			return
+		# Dead characters cannot become active.
+		if not is_instance_valid(p):
+			return
+		
+		if not p.can_be_selected():
+			return
 		player = p
 		Events.player_changed.emit(p)
 
@@ -14,7 +20,7 @@ var gruby: Gruby = GRUBY_SCENE.instantiate()
 var chudy: Chudy = CHUDY_SCENE.instantiate()
 
 func _ready():
-	Events.player_changed.connect(_set_active_character)
+	Events.player_changed.connect(_on_player_changed)
 	Events.player_dead.connect(_on_player_dead)
 	Events.travel_started.connect(_on_travel_started)
 	Events.travel_finished.connect(_on_travel_finished)
@@ -22,8 +28,6 @@ func _ready():
 	Events.exclusive_area_exited.connect(_on_exclusive_area_exited)
 	Events.player_spawned.connect(_on_player_spawned)
 	
-	gruby = GRUBY_SCENE.instantiate()
-	chudy = CHUDY_SCENE.instantiate()
 	player = chudy
 	
 	# Prevent companions from physically blocking each other.
@@ -51,15 +55,8 @@ func switch_character() -> void:
 	else:
 		player = gruby
 
-## Selects a living character and updates control, follow targets and the global player.
-func _set_active_character(character: Player) -> void:
-	# Dead characters cannot become active.
-	if not is_instance_valid(character):
-		return
-
-	if not character.can_be_selected():
-		return
-
+## Updates control, follow targets and the global player.
+func _on_player_changed(character: Player) -> void:
 	gruby.is_active = (character == gruby)
 	chudy.is_active = (character == chudy)
 

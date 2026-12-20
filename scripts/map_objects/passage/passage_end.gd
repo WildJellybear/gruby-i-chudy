@@ -12,27 +12,30 @@ signal used(end: PassageEnd, player: Player)
 ## Destination point of passage
 @onready var arrival: Marker2D = $Arrival
 ## Players who can use passage (type cannot be player, wouldn't work in inspector)
-@export var allowed_types: Array[Script]
+@export var allowed_types: Array[Script]:
+	set(array):
+		_validate_array(array)
+		allowed_types = array
+	get():
+		return allowed_types.duplicate()
 
-## Allowed players
+## Allowed players currently in the area
 var players_in: Array[Player]
+
+
 
 ## Checks if allowed_types inherit from player
 func _ready() -> void:
-	for script in allowed_types:
-		assert(inherits(script, Player),
-			"Invalid player script: %s" % (script.resource_path if script else "<empty>"))
-
+	# handle input only when player enters area
 	set_process_unhandled_input(false)
 
-## Verifies if script inherits from base
-static func inherits(script: Script, base: Script) -> bool:
-	while script:
-		if script == base:
-			return true
-		script = script.get_base_script()
-	return false
 
+## Checks if given script array inherits from Player
+func _validate_array(array: Array[Script]) -> void:
+	for script in array:
+		assert(Utils.inherits(script, Player),
+			"Invalid player script: %s" % (script.resource_path if script else "<empty>"))
+	
 ## Checkes if body is instance of one of allowed types
 func is_allowed(body: Node) -> bool:
 	for type in allowed_types:
@@ -63,3 +66,4 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	for player in players_in:
 		used.emit(self, player)
+	

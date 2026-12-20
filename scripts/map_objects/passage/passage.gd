@@ -19,6 +19,7 @@ extends Node2D
 var busy := false
 
 func _ready() -> void:
+	# input array is validated in passage_end setter
 	entrance.allowed_types = allowed_types
 	exit.allowed_types = allowed_types
 

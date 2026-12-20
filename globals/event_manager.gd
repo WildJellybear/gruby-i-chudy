@@ -120,11 +120,17 @@ signal player_spawned(position: Vector2)
 ## Emitted by NavigationManager
 ## before changing level
 ##
-## Listened by UIManager
+## Listened by nothing at the moment
 signal level_changing()
 
 ## Emitted by NavigationManager
 ## after changing level
 ##
-## Listened by UIManager
+## Listened by nothing at the moment
 signal level_changed()
+
+## Emitted by NavigationManager
+## When error occurs after level_changing was called
+##
+## Needs to be listened by everything that listens to level_changing
+signal level_changing_cancelled()

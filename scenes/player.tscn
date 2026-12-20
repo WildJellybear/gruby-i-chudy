@@ -97,8 +97,6 @@ disabled = true
 [node name="AttackTimer" type="Timer" parent="." unique_id=1682296653]
 wait_time = 0.5
 
-[connection signal="tree_exited" from="." to="." method="_enter_tree"]
-[connection signal="tree_exiting" from="." to="." method="_exit_tree"]
 [connection signal="death" from="Health" to="." method="_on_death"]
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
 

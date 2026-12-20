@@ -17,6 +17,7 @@ func _ready() -> void:
 	$Panel/Buttons/Damage.pressed.connect(_change.bind(-step))
 	$Panel/Buttons/Heal.pressed.connect(_change.bind(step))
 	$Panel/Buttons/DrinkPotion.pressed.connect(_drink_potion)
+	$Panel/Buttons/ChangeMap.pressed.connect(_change_map)
 
 
 ## Switches the active character displayed by the HUD.
@@ -57,3 +58,6 @@ func _drink_potion() -> void:
 		return
 
 	Game.player.apply_magic_potion()
+	
+func _change_map() -> void:
+	NavigationManager.go_to_level("tutorial")
