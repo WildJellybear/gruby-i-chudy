@@ -1,4 +1,5 @@
 extends CanvasLayer
+class_name DialogueBox
 # Runs with process_mode = ALWAYS (set in dialogue_box.tscn),
 # so it keeps working while the rest of the game is paused by the dialogue.
 
