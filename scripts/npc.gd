@@ -1,4 +1,8 @@
 extends CharacterBody2D
+## NPC that opens a dialogue through a shared world interaction.
+
+## Local anchor offset for the hint; configurable per scene instance.
+@export var hint_offset: Vector2 = Vector2(0, -10)
 
 var interaction: InteractionComponent
 
@@ -13,7 +17,7 @@ func _ready() -> void:
 		_can_talk
 	)
 
-	interaction.hint_offset = Vector2(0, -10)
+	interaction.hint_offset = hint_offset
 
 	add_child(interaction)
 

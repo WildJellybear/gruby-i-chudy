@@ -1,5 +1,10 @@
 extends Node
+## Coordinates all available interactions for the currently controlled player.
+## The closest candidate for each Input Map action receives full priority.
+## Different actions remain independently available.
+## Gameplay behavior stays in each registered InteractionComponent callback.
 
+## Opacity multiplier for hints with a closer candidate for the same action.
 const SECONDARY_OPACITY: float = 0.4
 
 var _interactions: Array[InteractionComponent] = []
@@ -10,11 +15,13 @@ func _ready() -> void:
 	Events.level_changing.connect(_clear_hints)
 
 
+## Registers a component when its owning object becomes ready.
 func register_interaction(component: InteractionComponent) -> void:
 	if not _interactions.has(component):
 		_interactions.append(component)
 
 
+## Removes a component and dismisses its hint.
 func unregister_interaction(component: InteractionComponent) -> void:
 	_interactions.erase(component)
 	_remove_hint(component)
@@ -104,11 +111,13 @@ func _update_hints(
 		)
 
 
+## Dismisses a hint if MessageManager has not already removed it.
 func _remove_hint(component: InteractionComponent) -> void:
 	var hint: MessageBox = _hints.get(component)
 
 	if is_instance_valid(hint):
 		if hint.is_inside_tree() and not hint.is_queued_for_deletion():
+			hint.z_index = -1
 			hint.dismiss()
 
 	_hints.erase(component)
@@ -130,45 +139,46 @@ func _update_hint_positions(
 		)
 
 
-## Gives the nearest interaction full visibility.
+## Gives the closest candidate for each action full visibility.
+## Primary hints draw above secondary hints; distance breaks drawing ties.
 func _update_hint_priorities(
 	candidates: Array[InteractionComponent]
 ) -> void:
-	for i in range(candidates.size()):
-		var hint: MessageBox = _hints.get(candidates[i])
+	var seen_actions: Dictionary[StringName, bool] = {}
 
+	for i in range(candidates.size()):
+		var component := candidates[i]
+		var action := component.input_action
+		var is_primary := not seen_actions.has(action)
+		seen_actions[action] = true
+
+		var hint: MessageBox = _hints.get(component)
 		if not is_instance_valid(hint):
 			continue
 
-		hint.set_overlap_opacity(
-			1.0 if i == 0 else SECONDARY_OPACITY
+		hint.set_priority_opacity(
+			1.0 if is_primary else SECONDARY_OPACITY
 		)
 
-		hint.z_index = mini(
-			candidates.size() - i,
-			4096
-		)
+		var distance_priority := mini(candidates.size() - i, 2047)
+		hint.z_index = distance_priority + (2048 if is_primary else 0)
 
 
-## Executes the nearest available interaction.
+## Executes the closest available interaction matching the pressed action.
+## A single input event executes at most one interaction.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_echo():
+	if not event.is_pressed() or event.is_echo():
 		return
 
-	var candidates := _get_candidates()
+	for component in _get_candidates():
+		if not event.is_action_pressed(component.input_action):
+			continue
 
-	if candidates.is_empty():
+		get_viewport().set_input_as_handled()
+		component.interact(Game.player)
 		return
 
-	var component := candidates[0]
 
-	if not event.is_action_pressed(component.input_action):
-		return
-
-	get_viewport().set_input_as_handled()
-
-	component.interact(Game.player)
-
-
+## Clears references; MessageManager owns deletion during a level change.
 func _clear_hints() -> void:
 	_hints.clear()

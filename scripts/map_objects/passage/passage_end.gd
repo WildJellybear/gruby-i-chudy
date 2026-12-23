@@ -1,7 +1,7 @@
 class_name PassageEnd
 extends Area2D
 # Entrance point of passage
-# Managas passage usage detection from one side
+# Manages passage usage detection from one side
 # DetectionArea is a CollisionShape, is area within passage usage is possible
 # Arrival is passage target
 
@@ -30,7 +30,7 @@ var players_in: Array[Player]
 
 
 
-## Checks if allowed_types inherit from player
+## Configures the shared interaction component for this endpoint.
 func _ready() -> void:
 	interaction = InteractionComponent.new()
 
@@ -74,16 +74,6 @@ func _on_body_exited(body: Node2D) -> void:
 
 	players_in.erase(body)
 	interaction.player_exited(body)
-
-### On "Interact" input emits "used" signal for all allowed players within area
-#func _unhandled_input(event: InputEvent) -> void:
-	#if not event.is_action_pressed("interact"):
-		#return
-		#
-	#get_viewport().set_input_as_handled()
-	#for player in players_in:
-		#used.emit(self, player)
-	#
 
 ## Checks whether the player can use this passage.
 func _can_use_passage(player: Player) -> bool:

@@ -1,5 +1,7 @@
 extends PanelContainer
 class_name MessageBox
+## Visual component for a single message; configure after adding it to the tree.
+## Owns layout and opacity animations, not positioning, lifetime or input.
 
 @onready var content: HBoxContainer = $Content
 @onready var icon_container: PanelContainer = $Content/IconContainer
@@ -9,11 +11,11 @@ class_name MessageBox
 
 var _preset: MessagePreset
 var _visibility_alpha: float = 1.0
-var _overlap_alpha: float = 1.0
-var _overlap_target: float = 1.0
+var _priority_alpha: float = 1.0
+var _priority_target: float = 1.0
 
 var _fade_tween: Tween
-var _overlap_tween: Tween
+var _priority_tween: Tween
 var _closing: bool = false
 
 
@@ -68,7 +70,7 @@ func _apply_style() -> void:
 	circle.set_corner_radius_all(
 		roundi(_preset.icon_size / 2.0)
 	)
-	
+
 	circle.content_margin_left = 0.0
 	circle.content_margin_right = 0.0
 	circle.content_margin_top = 0.0
@@ -96,23 +98,9 @@ func _apply_style() -> void:
 
 ## Displays an action key, texture or text symbol.
 func _apply_icon() -> void:
-	var symbol: String = _preset.icon_text
-
-	if _preset.input_action != &"":
-		var action_text := _get_action_text(
-			_preset.input_action
-		)
-
-		if not action_text.is_empty():
-			symbol = action_text
-
-	var use_texture: bool = (
-		_preset.icon_texture != null
-		and (
-			_preset.input_action == &""
-			or _get_action_text(_preset.input_action).is_empty()
-		)
-	)
+	var action_text := _get_action_text(_preset.input_action)
+	var symbol := action_text if not action_text.is_empty() else _preset.icon_text
+	var use_texture := action_text.is_empty() and _preset.icon_texture != null
 
 	icon_texture.texture = _preset.icon_texture
 	icon_texture.visible = use_texture
@@ -127,7 +115,7 @@ func _apply_icon() -> void:
 
 ## Returns the current keyboard binding for an input action.
 func _get_action_text(action: StringName) -> String:
-	if not InputMap.has_action(action):
+	if action == &"" or not InputMap.has_action(action):
 		return ""
 
 	for event in InputMap.action_get_events(action):
@@ -207,27 +195,28 @@ func dismiss() -> void:
 	tween.tween_callback(queue_free)
 
 
+## Returns whether the message is fading out before deletion.
 func is_closing() -> bool:
 	return _closing
 
 
-## Adjusts opacity independently of the appearance animation.
-func set_overlap_opacity(alpha: float) -> void:
+## Sets the priority multiplier independently of the fade animation.
+func set_priority_opacity(alpha: float) -> void:
 	var target := clampf(alpha, 0.0, 1.0)
 
-	if is_equal_approx(target, _overlap_target):
+	if is_equal_approx(target, _priority_target):
 		return
 
-	_overlap_target = target
+	_priority_target = target
 
-	if _overlap_tween:
-		_overlap_tween.kill()
+	if _priority_tween:
+		_priority_tween.kill()
 
-	_overlap_tween = create_tween()
+	_priority_tween = create_tween()
 
-	_overlap_tween.tween_method(
-		_set_overlap_alpha,
-		_overlap_alpha,
+	_priority_tween.tween_method(
+		_set_priority_alpha,
+		_priority_alpha,
 		target,
 		0.1
 	)
@@ -254,8 +243,8 @@ func _set_visibility_alpha(value: float) -> void:
 	_update_opacity()
 
 
-func _set_overlap_alpha(value: float) -> void:
-	_overlap_alpha = value
+func _set_priority_alpha(value: float) -> void:
+	_priority_alpha = value
 	_update_opacity()
 
 
@@ -263,5 +252,5 @@ func _update_opacity() -> void:
 	modulate.a = (
 		_preset.opacity
 		* _visibility_alpha
-		* _overlap_alpha
+		* _priority_alpha
 	)

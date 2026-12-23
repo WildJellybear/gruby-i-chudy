@@ -1,6 +1,10 @@
 extends Node2D
+## Collectible item that delegates input and hint selection to InteractionComponent.
 
 @export var item_res: Item
+
+## Local anchor offset for the hint; configurable per scene instance.
+@export var hint_offset: Vector2 = Vector2(0, -8)
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -20,6 +24,7 @@ func _ready() -> void:
 		_can_pick_up
 	)
 
+	interaction.hint_offset = hint_offset
 	add_child(interaction)
 
 

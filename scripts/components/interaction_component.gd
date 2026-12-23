@@ -1,10 +1,18 @@
 extends Node2D
 class_name InteractionComponent
+## Reusable world interaction, independent of the owning object type.
+## Configure callbacks and forward Area2D body signals from the owner.
+## Registers when ready and unregisters when removed from the scene tree.
 
+## Text displayed in the interaction hint.
 @export var message_text: String = "Interact"
+## Input Map action that triggers the interaction.
 @export var input_action: StringName = &"interact"
+## Local world-space anchor offset; camera zoom affects the screen gap.
 @export var hint_offset: Vector2 = Vector2(0, -8)
+## Optional custom hint style; null uses the default interaction preset.
 @export var message_preset: MessagePreset
+## Whether the interaction can currently be selected.
 @export var enabled: bool = true
 
 var _players_in_range: Array[Player] = []
@@ -21,7 +29,8 @@ func _exit_tree() -> void:
 		InteractionManager.unregister_interaction(self)
 
 
-## Configures the behavior of this interaction.
+## Sets hint content and callbacks before adding the component to the tree.
+## Both callbacks receive a Player; availability returns bool, interaction returns void.
 func configure(
 	action: StringName,
 	text: String,
@@ -78,6 +87,6 @@ func interact(player: Player) -> void:
 		_interaction_callback.call(player)
 
 
-## Returns the hint position in viewport coordinates.
+## Transforms the local hint anchor to viewport coordinates, including camera zoom.
 func get_hint_screen_position() -> Vector2:
 	return get_global_transform_with_canvas() * hint_offset

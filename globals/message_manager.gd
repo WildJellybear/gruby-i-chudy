@@ -1,4 +1,7 @@
 extends Node
+## Autoload that creates messages, manages their lifetime and owns UI layers.
+## Global notifications stack above inventory; world messages are positioned by callers.
+## Interaction selection belongs to InteractionManager.
 
 const MESSAGE_BOX_SCENE: PackedScene = preload(
 	"res://scenes/ui/message_box.tscn"
@@ -51,6 +54,7 @@ func _ready() -> void:
 	)
 
 	_global_messages = VBoxContainer.new()
+	_global_messages.z_index = 4096
 	_global_messages.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_global_messages.alignment = BoxContainer.ALIGNMENT_END
 	_global_messages.add_theme_constant_override(
@@ -119,19 +123,23 @@ func show_message(
 	return box
 
 
+## Displays a failed action or unmet gameplay requirement.
 func show_error(message: String) -> MessageBox:
 	return show_message(message, ERROR_PRESET)
 
 
+## Displays a warning or gameplay limitation.
 func show_warning(message: String) -> MessageBox:
 	return show_message(message, WARNING_PRESET)
 
 
+## Displays confirmation of a completed action.
 func show_success(message: String) -> MessageBox:
 	return show_message(message, SUCCESS_PRESET)
 
 
-## Creates a persistent message on the world-hint layer.
+## Creates a world-layer message; the caller sets its position.
+## Its lifetime follows the preset (zero means manual dismissal).
 func create_world_message(
 	message: String,
 	preset: MessagePreset = null
@@ -146,7 +154,8 @@ func create_world_message(
 	)
 
 
-## Creates a hint displaying a key from the Input Map.
+## Creates a persistent hint with a key from the Input Map.
+## Copies the preset so per-interaction settings do not mutate shared resources.
 func create_interaction_hint(
 	action: StringName,
 	message: String,
@@ -165,6 +174,7 @@ func create_interaction_hint(
 	return create_world_message(message, preset)
 
 
+## Adds the box to the tree before configuration so onready nodes are available.
 func _create_message(
 	parent: Control,
 	preset: MessagePreset,
