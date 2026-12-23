@@ -11,57 +11,93 @@ extends Node2D
 @onready var regrow_timer: Timer = $RegrowTimer
 
 var is_harvested: bool = false
-var players_in_range: Array[Player] = []
+var interaction: InteractionComponent
 
 
 func _ready() -> void:
-	Events.player_changed.connect(_on_player_changed)
 	_update_visuals()
 
+	interaction = InteractionComponent.new()
+
+	interaction.configure(
+		&"harvest_plant",
+		"Harvest",
+		_harvest,
+		_can_harvest
+	)
+
+	add_child(interaction)
 
 
-func _get_active_player() -> Player:
-	if Game.player != null:
-		return Game.player
-	var fallback := get_tree().get_first_node_in_group("playable_characters")
-	if fallback is Player:
-		return fallback
-	return null
 
-
-func _is_active_player_in_range() -> bool:
-	var active_player := _get_active_player()
-	return active_player != null and players_in_range.has(active_player)
-
-
-func _on_player_changed(_new_player: Player) -> void:
-	pass
+#func _get_active_player() -> Player:
+	#if Game.player != null:
+		#return Game.player
+	#var fallback := get_tree().get_first_node_in_group("playable_characters")
+	#if fallback is Player:
+		#return fallback
+	#return null
+#
+#
+#func _is_active_player_in_range() -> bool:
+	#var active_player := _get_active_player()
+	#return active_player != null and players_in_range.has(active_player)
+#
+#
+#func _on_player_changed(_new_player: Player) -> void:
+	#pass
 
 
 func _on_interact_area_body_entered(body: Node2D) -> void:
-	if body is Player and not players_in_range.has(body):
-		players_in_range.append(body)
-		
+	interaction.player_entered(body)
 
 
 func _on_interact_area_body_exited(body: Node2D) -> void:
-	if body is Player:
-		players_in_range.erase(body)
+	interaction.player_exited(body)
+
+
+#func _unhandled_input(event: InputEvent) -> void:
+	#if is_harvested or item_res == null:
+		#return
+	#if not event.is_action_pressed("harvest_plant"):
+		#return
+	#if not _is_active_player_in_range():
+		#return
+#
+	#get_viewport().set_input_as_handled()
+#
+	#var amount := randi_range(min_yield, maxi(min_yield, max_yield))
+	#var added := Inventory.add_item_from_resource(item_res, amount)
+	#var overflow := amount - added
+#
+	#for _i in range(overflow):
+		#_spawn_overflow_item()
+#
+	#is_harvested = true
+	#_update_visuals()
+#
+#
+	#if regrow_time > 0.0:
+		#regrow_timer.start(regrow_time)
 		
 
+## Checks whether the plant can be harvested.
+func _can_harvest(_player: Player) -> bool:
+	return not is_harvested and item_res != null
 
-func _unhandled_input(event: InputEvent) -> void:
-	if is_harvested or item_res == null:
-		return
-	if not event.is_action_pressed("harvest_plant"):
-		return
-	if not _is_active_player_in_range():
-		return
 
-	get_viewport().set_input_as_handled()
+## Harvests the plant and drops excess items.
+func _harvest(_player: Player) -> void:
+	var amount := randi_range(
+		min_yield,
+		maxi(min_yield, max_yield)
+	)
 
-	var amount := randi_range(min_yield, maxi(min_yield, max_yield))
-	var added := Inventory.add_item_from_resource(item_res, amount)
+	var added := Inventory.add_item_from_resource(
+		item_res,
+		amount
+	)
+
 	var overflow := amount - added
 
 	for _i in range(overflow):
@@ -69,7 +105,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	is_harvested = true
 	_update_visuals()
-
 
 	if regrow_time > 0.0:
 		regrow_timer.start(regrow_time)

@@ -4,41 +4,45 @@ extends Node2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 
-var players_in_range: Array[Player] = []
+var interaction: InteractionComponent
 
 
 func _ready() -> void:
 	if item_res != null and sprite.texture == null:
 		sprite.texture = item_res.inv_icon
 
+	interaction = InteractionComponent.new()
 
-func _get_active_player() -> Player:
-	if Game.player != null:
-		return Game.player
-	var fallback := get_tree().get_first_node_in_group("playable_characters")
-	if fallback is Player:
-		return fallback
-	return null
+	interaction.configure(
+		&"pick_up_item",
+		"Pick up",
+		_pick_up,
+		_can_pick_up
+	)
+
+	add_child(interaction)
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body is Player and not players_in_range.has(body):
-		players_in_range.append(body)
+	interaction.player_entered(body)
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
-	if body is Player:
-		players_in_range.erase(body)
+	interaction.player_exited(body)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("pick_up_item"):
-		return
+## Checks whether the item can be picked up.
+func _can_pick_up(_player: Player) -> bool:
+	return (
+		item_res != null
+		and not is_queued_for_deletion()
+	)
 
-	var active_player := _get_active_player()
-	if active_player == null or not players_in_range.has(active_player):
-		return
 
+## Adds the item to the inventory.
+func _pick_up(_player: Player) -> void:
 	if Inventory.add_item(Inventory.prep_item(self)):
-		get_viewport().set_input_as_handled()
+		interaction.enabled = false
 		queue_free()
+	else:
+		MessageManager.show_warning("Inventory is full!")

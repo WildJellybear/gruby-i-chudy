@@ -5,6 +5,12 @@ extends Area2D
 # DetectionArea is a CollisionShape, is area within passage usage is possible
 # Arrival is passage target
 
+
+@export var interaction_text: String = "Enter"
+@export var hint_offset: Vector2 = Vector2(0, -8)
+
+var interaction: InteractionComponent
+
 ## Signaled when allowed player uses the passage.
 ## Sent for each player within area that is allowed
 signal used(end: PassageEnd, player: Player)
@@ -26,8 +32,18 @@ var players_in: Array[Player]
 
 ## Checks if allowed_types inherit from player
 func _ready() -> void:
-	# handle input only when player enters area
-	set_process_unhandled_input(false)
+	interaction = InteractionComponent.new()
+
+	interaction.configure(
+		&"interact",
+		interaction_text,
+		_use_passage,
+		_can_use_passage
+	)
+
+	interaction.hint_offset = hint_offset
+
+	add_child(interaction)
 
 
 ## Checks if given script array inherits from Player
@@ -47,23 +63,35 @@ func is_allowed(body: Node) -> bool:
 func _on_body_entered(body: Node2D) -> void:
 	if not is_allowed(body):
 		return
-	players_in.append(body)
-	set_process_unhandled_input(true)
 
-## Stops tracking player and disables input
+	players_in.append(body)
+	interaction.player_entered(body)
+
+
 func _on_body_exited(body: Node2D) -> void:
 	if not is_allowed(body):
 		return
 
 	players_in.erase(body)
-	set_process_unhandled_input(not players_in.is_empty())
+	interaction.player_exited(body)
 
-## On "Interact" input emits "used" signal for all allowed players within area
-func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("interact"):
-		return
-		
-	get_viewport().set_input_as_handled()
-	for player in players_in:
-		used.emit(self, player)
-	
+### On "Interact" input emits "used" signal for all allowed players within area
+#func _unhandled_input(event: InputEvent) -> void:
+	#if not event.is_action_pressed("interact"):
+		#return
+		#
+	#get_viewport().set_input_as_handled()
+	#for player in players_in:
+		#used.emit(self, player)
+	#
+
+## Checks whether the player can use this passage.
+func _can_use_passage(player: Player) -> bool:
+	return is_allowed(player)
+
+
+## Emits the used signal for allowed players within the area.
+func _use_passage(_player: Player) -> void:
+	for player in players_in.duplicate():
+		if is_instance_valid(player):
+			used.emit(self, player)
