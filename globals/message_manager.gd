@@ -36,7 +36,7 @@ var _world_messages: Control
 
 func _ready() -> void:
 	var layer := CanvasLayer.new()
-	layer.layer = 15
+	layer.layer = UiLayers.Layer.MESSAGES
 	add_child(layer)
 
 	var root := Control.new()
@@ -54,7 +54,7 @@ func _ready() -> void:
 	)
 
 	_global_messages = VBoxContainer.new()
-	_global_messages.z_index = 4096
+	_global_messages.z_index = UiLayers.GLOBAL_MESSAGE_Z_INDEX
 	_global_messages.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_global_messages.alignment = BoxContainer.ALIGNMENT_END
 	_global_messages.add_theme_constant_override(

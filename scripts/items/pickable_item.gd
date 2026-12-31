@@ -36,12 +36,9 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 	interaction.player_exited(body)
 
 
-## Checks whether the item can be picked up.
+## Checks whether the item has a valid item resource.
 func _can_pick_up(_player: Player) -> bool:
-	return (
-		item_res != null
-		and not is_queued_for_deletion()
-	)
+	return item_res != null
 
 
 ## Adds the item to the inventory.

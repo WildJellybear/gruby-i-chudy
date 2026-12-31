@@ -9,8 +9,9 @@
 | `scenes/ui/message_box.tscn` | Visual node hierarchy of a single message. |
 | `scripts/ui/message_box.gd` | Applies presets, resolves keyboard labels, wraps text, and animates opacity. |
 | `globals/message_manager.gd` | Creates boxes, maintains UI layers, stacks global messages, starts timers and clears messages on level changes. |
-| `scripts/components/interaction_component.gd` | Stores one interaction's action, hint, range and callbacks. |
-| `globals/interaction_manager.gd` | Selects available interactions for the active player, orders them by distance, positions hints, and routes input to the nearest interaction matching each action. |
+| `scripts/components/interaction_component.gd` | Defines an interaction's action, hint and callbacks. Forwards range enter and exit events to InteractionManager. |
+| `globals/interaction_manager.gd` | Tracks nearby interactions separately for each player, checks availability, orders candidates by distance, positions hints and routes input per action. |
+| `scripts/ui/ui_layers.gd` | Central definition of UI canvas layers and message drawing priorities. |
 
 `MessageManager` and `InteractionManager` are autoloads; also keep MessageManager before InteractionManager
 

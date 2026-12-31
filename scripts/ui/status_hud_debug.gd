@@ -13,6 +13,8 @@ extends CanvasLayer
 
 ## Connects debug buttons to character switching and vital stat modification.
 func _ready() -> void:
+	layer = UiLayers.Layer.DEBUG_HUD
+	
 	$Panel/Buttons/Swap.pressed.connect(_on_swap)
 	$Panel/Buttons/Damage.pressed.connect(_change.bind(-step))
 	$Panel/Buttons/Heal.pressed.connect(_change.bind(step))
