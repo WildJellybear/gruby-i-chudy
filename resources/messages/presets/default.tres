@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MessagePreset" format=3 uid="uid://b6xnbbwsntein"]
+
+[ext_resource type="Script" uid="uid://c6lqvvcvynhmm" path="res://resources/messages/message_preset.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+metadata/_custom_type_script = "uid://c6lqvvcvynhmm"

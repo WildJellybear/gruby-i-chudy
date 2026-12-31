@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MessagePreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/messages/message_preset.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+icon_text = "!"
+background_color = Color(0.286, 0.137, 0.157, 1)
+border_color = Color(0.831, 0.467, 0.467, 1)
+text_color = Color(1, 0.827, 0.827, 1)
+icon_background_color = Color(0.467, 0.231, 0.251, 1)
+icon_color = Color(1, 0.667, 0.667, 1)
+duration = 4.0

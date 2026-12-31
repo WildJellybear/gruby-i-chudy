@@ -1,4 +1,5 @@
 extends CanvasLayer
+class_name DialogueBox
 # Runs with process_mode = ALWAYS (set in dialogue_box.tscn),
 # so it keeps working while the rest of the game is paused by the dialogue.
 
@@ -10,6 +11,7 @@ var current_line_index: int = 0
 var is_active: bool = false
 
 func _ready() -> void:
+	layer = UiLayers.Layer.DIALOGUE
 	hide()
 
 func start_dialogue(speaker_name: String, lines: Array[String]) -> void:

@@ -34,6 +34,8 @@ var _layout_tween: Tween
 
 
 func _ready() -> void:
+	layer = UiLayers.Layer.STATUS_HUD
+	
 	_layout(false)
 	Events.player_changed.connect(_on_player_changed)
 	Events.player_health_changed.connect(_on_player_health_changed)

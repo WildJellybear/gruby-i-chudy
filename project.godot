@@ -24,6 +24,8 @@ Flags="*uid://hwg6vu7gclil"
 DebugSystem="*uid://du8l1104f70fo"
 NavigationManager="*uid://bv7qmmkxh1qbo"
 UiManager="*uid://b0yhoid6esbsr"
+MessageManager="*uid://7cbr25turvfv"
+InteractionManager="*uid://bieqoyr7lsli3"
 
 [display]
 

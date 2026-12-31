@@ -7,6 +7,7 @@ extends CanvasLayer
 
 
 func _ready() -> void:
+	layer = UiLayers.Layer.PAUSE_MENU
 	hide()
 	resume_button.pressed.connect(close)
 	quit_button.pressed.connect(func(): get_tree().quit())

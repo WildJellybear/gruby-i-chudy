@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://36ljtbswcj15" path="res://scenes/ui/status_hud.tscn" id="2_hud"]
 
 [node name="StatusHUDDebug" type="CanvasLayer" unique_id=1486320203]
-layer = 10
 script = ExtResource("1_dbg")
 
 [node name="StatusHUD" parent="." unique_id=969477977 instance=ExtResource("2_hud")]
