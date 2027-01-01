@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://llfutwni40e8" path="res://scenes/combat/hit_box.tscn" id="2_8e3ao"]
 [ext_resource type="PackedScene" uid="uid://dqe8h8qsen50a" path="res://scenes/combat/health.tscn" id="2_fcftc"]
 [ext_resource type="PackedScene" uid="uid://ddxxqaw5h62c" path="res://scenes/combat/hurt_box.tscn" id="3_38ino"]
+[ext_resource type="Script" uid="uid://b73bts5xgu4vq" path="res://scripts/combat/fan_shape_2d.gd" id="4_lu5c6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_126ht"]
 
@@ -25,6 +26,16 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_nb6gf"]
+points = PackedVector2Array(0, 0, 20.478802, -14.339411, 23.33951, -8.959199, 24.813654, -3.0467336, 24.813654, 3.0467336, 23.33951, 8.959199, 20.478802, 14.339411)
+script = ExtResource("4_lu5c6")
+radius = 25.0
+angle = 70.0
+metadata/_custom_type_script = "uid://b73bts5xgu4vq"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8hxoa"]
+radius = 22.022715
+
 [node name="Enemy" type="CharacterBody2D" unique_id=1670174903]
 motion_mode = 1
 script = ExtResource("1_7p1mj")
@@ -45,6 +56,10 @@ animation = &"side_attack"
 [node name="BodyCollision" type="CollisionShape2D" parent="." unique_id=2014239936]
 
 [node name="HitBox" parent="." unique_id=896387180 instance=ExtResource("2_8e3ao")]
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=45731563]
+shape = SubResource("ConvexPolygonShape2D_nb6gf")
 
 [node name="HurtBox" parent="." unique_id=832653491 node_paths=PackedStringArray("health") instance=ExtResource("3_38ino")]
 health = NodePath("../Health")
@@ -52,7 +67,19 @@ health = NodePath("../Health")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=181968624]
 path_desired_distance = 2.0
 
-[connection signal="death" from="Health" to="." method="_on_death"]
+[node name="AttackTimer" type="Timer" parent="." unique_id=1916382174]
 
+[node name="AttackRange" type="Area2D" parent="." unique_id=961116986]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRange" unique_id=248977098]
+shape = SubResource("CircleShape2D_8hxoa")
+
+[node name="AttackCD" type="Timer" parent="." unique_id=1645148756]
+
+[connection signal="death" from="Health" to="." method="_on_death"]
 [connection signal="body_entered" from="ChaseArea" to="." method="_on_chase_area_body_entered"]
 [connection signal="body_exited" from="ChaseArea" to="." method="_on_chase_area_body_exited"]
+
+[editable path="HitBox"]
