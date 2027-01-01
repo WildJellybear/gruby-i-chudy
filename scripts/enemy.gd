@@ -6,6 +6,8 @@ enum Behavior {
 	ESCAPE
 }
 
+const ATTACK_DELAY: float = 0.5
+
 ## Określa, czy przeciwnik ściga gracza, czy przed nim ucieka.
 @export var behavior: Behavior = Behavior.CHASE
 
@@ -125,7 +127,7 @@ func begin_attack() -> void:
 		return
 
 	is_attacking = true
-	await get_tree().create_timer(0.5).timeout	
+	await get_tree().create_timer(ATTACK_DELAY).timeout	
 	
 	hit_box.collision.set_deferred("disabled", false)
 	hit_box.collision.debug_color = Color.RED
