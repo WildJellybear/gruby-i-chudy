@@ -6,6 +6,7 @@ enum Behavior {
 	ESCAPE
 }
 
+## Delay before enemy attacks, gives player a chance to dodge
 const ATTACK_DELAY: float = 0.5
 
 ## Określa, czy przeciwnik ściga gracza, czy przed nim ucieka.
@@ -24,7 +25,9 @@ var needs_path_update: bool = true
 var player_chase: bool = false
 var player: Player = null
 var path_update_timer: float = 0.0
+## tells if hitbox is active
 var is_attacking: bool = false
+## tells if enemy has to wait for another attack
 var is_attack_on_cd: bool = false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -149,12 +152,14 @@ func stop_attack() -> void:
 func _on_attack_timer_timeout() -> void:
 	stop_attack()
 
+## Turns off cd flag and check if player remains in attack range
 func _on_attack_cd_timeout() -> void:
 	is_attack_on_cd = false
 	# attack player in range, has to be checked here in case player stays in range
 	if not is_attacking and attack_range.overlaps_body(player):
 		begin_attack()
-	
+
+## AttackRange detects player and triggers attack when target is in range
 func _on_attack_range_body_entered(body: Node2D) -> void:
 	var p := body as Player
 	assert(p != null, "Invalid object entered")
