@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dqe8h8qsen50a" path="res://scenes/combat/health.tscn" id="2_fcftc"]
 [ext_resource type="PackedScene" uid="uid://ddxxqaw5h62c" path="res://scenes/combat/hurt_box.tscn" id="3_38ino"]
 [ext_resource type="Script" uid="uid://b73bts5xgu4vq" path="res://scripts/combat/fan_shape_2d.gd" id="4_lu5c6"]
+[ext_resource type="Resource" path="res://resources/combat/presets/enemy_claw.tres" id="5_nb6gf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_126ht"]
 
@@ -60,6 +61,9 @@ collision_mask = 2
 
 [node name="CollisionShape2D" parent="HitBox" index="0" unique_id=45731563]
 shape = SubResource("ConvexPolygonShape2D_nb6gf")
+
+[node name="AttackEffect" parent="HitBox/CollisionShape2D" index="0" unique_id=1931665342]
+preset = ExtResource("5_nb6gf")
 
 [node name="HurtBox" parent="." unique_id=832653491 node_paths=PackedStringArray("health") instance=ExtResource("3_38ino")]
 health = NodePath("../Health")

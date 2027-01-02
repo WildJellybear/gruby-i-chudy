@@ -148,27 +148,31 @@ func play_animation(animation_name: StringName) -> void:
 
 ######### Combat #########
 
-## Starts an attack if the character is able to act and is not already attacking.
+## Starts an attack towards the cursor and plays its visual effect.
 func begin_attack() -> void:
 	if not can_act() or is_attacking:
 		return
 
 	is_attacking = true
-	
-	# attack in coursor direction
-	hitbox.look_at(get_global_mouse_position())
+
+	var target := get_global_mouse_position()
+
+	if not hitbox.global_position.is_equal_approx(target):
+		hitbox.look_at(target)
+
 	hitbox.disabled(false)
-	hitbox.collision.debug_color = Color.RED
+	#hitbox.collision.debug_color = Color.RED
+	hitbox.play_attack_effect(attack_timer.wait_time)
+
 	attack_timer.start()
 
-
-## Cancels the current attack and disables the attack hitbox.
+## Cancels the current attack, collision and visual effect.
 func stop_attack() -> void:
 	attack_timer.stop()
 	hitbox.collision.set_deferred("disabled", true)
 	hitbox.collision.debug_color = Color(0, 0.6, 0.69, 0.41)
+	hitbox.stop_attack_effect()
 	is_attacking = false
-
 
 ## Ends the current attack when the attack timer expires.
 func _on_attack_timer_timeout() -> void:

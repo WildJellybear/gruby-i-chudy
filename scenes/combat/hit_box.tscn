@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://llfutwni40e8"]
 
 [ext_resource type="Script" uid="uid://dldsr01obcp7i" path="res://scripts/combat/hit_box.gd" id="1_dpb8b"]
+[ext_resource type="Script" uid="uid://dtvibkloysgf1" path="res://scripts/combat/attack_effect.gd" id="2_36cd3"]
+[ext_resource type="Resource" uid="uid://bymklr4tmetst" path="res://resources/combat/presets/default_slash.tres" id="3_b8q07"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_126ht"]
 
@@ -11,3 +13,9 @@ script = ExtResource("1_dpb8b")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=45731563]
 shape = SubResource("CircleShape2D_126ht")
+
+[node name="AttackEffect" type="Polygon2D" parent="CollisionShape2D" unique_id=1931665342]
+visible = false
+z_index = 1
+script = ExtResource("2_36cd3")
+preset = ExtResource("3_b8q07")
