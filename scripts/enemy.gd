@@ -6,6 +6,9 @@ enum Behavior {
 	ESCAPE
 }
 
+## Delay before enemy attacks, gives player a chance to dodge
+const ATTACK_DELAY: float = 0.5
+
 ## Określa, czy przeciwnik ściga gracza, czy przed nim ucieka.
 @export var behavior: Behavior = Behavior.CHASE
 
@@ -22,19 +25,36 @@ var needs_path_update: bool = true
 var player_chase: bool = false
 var player: Player = null
 var path_update_timer: float = 0.0
+## tells if hitbox is active
+var is_attacking: bool = false
+## tells if enemy has to wait for another attack
+var is_attack_on_cd: bool = false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
+@onready var hit_box: HitBox = $HitBox
+@onready var attack_range: Area2D = $AttackRange
+@onready var attack_timer: Timer = $AttackTimer
+@onready var attack_cd: Timer = $AttackCD
 
 
 func _ready() -> void:
+	attack_range.body_entered.connect(_on_attack_range_body_entered)
+	attack_timer.timeout.connect(_on_attack_timer_timeout)
+	attack_cd.timeout.connect(_on_attack_cd_timeout)
+	
 	animated_sprite_2d.play("idle")
+	hit_box.collision.set_deferred("disabled", true)
+	
 
+func _process(delta: float) -> void:
+	if is_instance_valid(player) and not is_attacking:
+		hit_box.look_at(player.global_position)
 
 func _physics_process(delta: float) -> void:
 	velocity = Vector2.ZERO
 
-	if is_instance_valid(player):
+	if not is_attacking and is_instance_valid(player):
 		match behavior:
 			Behavior.CHASE:
 				chase_player(delta)
@@ -102,6 +122,49 @@ func update_animation() -> void:
 	if velocity.x != 0:
 		animated_sprite_2d.flip_h = velocity.x < 0
 
+######### Combat #########
+
+## Starts an attack if the character is able to act and is not already attacking.
+func begin_attack() -> void:
+	if is_attacking or is_attack_on_cd:
+		return
+
+	is_attacking = true
+	await get_tree().create_timer(ATTACK_DELAY).timeout	
+	
+	hit_box.collision.set_deferred("disabled", false)
+	hit_box.collision.debug_color = Color.RED
+	attack_timer.start()
+
+
+## Cancels the current attack and disables the attack hitbox.
+func stop_attack() -> void:
+	print("stop_attack")
+	print_stack()
+	attack_timer.stop()
+	hit_box.collision.set_deferred("disabled", true)
+	hit_box.collision.debug_color = Color(0, 0.6, 0.69, 0.41)
+	is_attacking = false
+	is_attack_on_cd = true
+	attack_cd.start()
+
+## Ends the current attack when the attack timer expires.
+func _on_attack_timer_timeout() -> void:
+	stop_attack()
+
+## Turns off cd flag and check if player remains in attack range
+func _on_attack_cd_timeout() -> void:
+	is_attack_on_cd = false
+	# attack player in range, has to be checked here in case player stays in range
+	if not is_attacking and is_instance_valid(player) and attack_range.overlaps_body(player):
+		begin_attack()
+
+## AttackRange detects player and triggers attack when target is in range
+func _on_attack_range_body_entered(body: Node2D) -> void:
+	var p := body as Player
+	assert(p != null, "Invalid object entered")
+	if p == player:
+		begin_attack()
 
 # Wykrywa wejście gracza w obszar przeciwnika
 func _on_chase_area_body_entered(body: Node2D) -> void:

@@ -1,5 +1,9 @@
 extends Node
 
+const CHARACTER_SWITCH_CD: float = 3
+var is_switch_on_cd: bool = false
+var character_switch_timer: Timer = Timer.new()
+
 var player: Player = null:
 	set(p):
 		if player == p:
@@ -33,6 +37,11 @@ func _ready():
 	# Prevent companions from physically blocking each other.
 	gruby.add_collision_exception_with(chudy)
 	chudy.add_collision_exception_with(gruby)
+	
+	character_switch_timer.wait_time = CHARACTER_SWITCH_CD
+	character_switch_timer.one_shot = true
+	character_switch_timer.timeout.connect(_on_character_switch_timeout)
+	add_child(character_switch_timer)
 
 ## Handles input responsible for switching between characters.
 func _input(event: InputEvent) -> void:
@@ -50,6 +59,10 @@ func get_second_player() -> Player:
 
 ## Attempts to switch control to the other character.
 func switch_character() -> void:
+	if is_switch_on_cd:
+		return
+	is_switch_on_cd = true
+	character_switch_timer.start()
 	if player == gruby:
 		player = chudy
 	else:
@@ -124,3 +137,6 @@ func _on_exclusive_area_entered(_player: Player) -> void:
 
 func _on_exclusive_area_exited(_player: Player) -> void:
 	print("Exclusive area exited") # TODO: Enable character switching and following
+
+func _on_character_switch_timeout() -> void:
+		is_switch_on_cd = false
