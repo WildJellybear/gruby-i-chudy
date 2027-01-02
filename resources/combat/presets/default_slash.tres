@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackEffectPreset" format=3 uid="uid://bymklr4tmetst"]
+
+[ext_resource type="Script" uid="uid://cv65tjvubrbny" path="res://resources/combat/attack_effect_preset.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dehb353nb0f5w" path="res://assets/combat/sword-slash.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+sprite_sheet = ExtResource("2")
+frame_size = Vector2i(136, 104)
+columns = 5
+frame_count = 9
+source_origin = Vector2(30, 75)
+source_radius = 65.0
+source_start_angle = -70.0
+source_end_angle = 5.0
