@@ -39,6 +39,7 @@ func _ready():
 	chudy.add_collision_exception_with(gruby)
 	
 	character_switch_timer.wait_time = CHARACTER_SWITCH_CD
+	character_switch_timer.one_shot = true
 	character_switch_timer.timeout.connect(_on_character_switch_timeout)
 	add_child(character_switch_timer)
 
@@ -138,4 +139,4 @@ func _on_exclusive_area_exited(_player: Player) -> void:
 	print("Exclusive area exited") # TODO: Enable character switching and following
 
 func _on_character_switch_timeout() -> void:
-	is_switch_on_cd = false
+		is_switch_on_cd = false

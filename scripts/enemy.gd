@@ -44,7 +44,7 @@ func _ready() -> void:
 	attack_cd.timeout.connect(_on_attack_cd_timeout)
 	
 	animated_sprite_2d.play("idle")
-	hit_box.collision.set_deferred("disabled", false)
+	hit_box.collision.set_deferred("disabled", true)
 	
 
 func _process(delta: float) -> void:
@@ -156,7 +156,7 @@ func _on_attack_timer_timeout() -> void:
 func _on_attack_cd_timeout() -> void:
 	is_attack_on_cd = false
 	# attack player in range, has to be checked here in case player stays in range
-	if not is_attacking and attack_range.overlaps_body(player):
+	if not is_attacking and is_instance_valid(player) and attack_range.overlaps_body(player):
 		begin_attack()
 
 ## AttackRange detects player and triggers attack when target is in range
