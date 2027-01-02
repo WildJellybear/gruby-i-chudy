@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackEffectPreset" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/combat/attack_effect_preset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/combat/claw-swipe.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+sprite_sheet = ExtResource("2")
+frame_size = Vector2i(128, 96)
+columns = 5
+first_frame = 1
+frame_count = 11
+duration_multiplier = 1.0
+source_origin = Vector2(36, 84)
+source_radius = 60.0
+source_start_angle = -60.0
+source_end_angle = 5.0
+tint = Color(1, 1, 1, 1)
+opacity = 1.0

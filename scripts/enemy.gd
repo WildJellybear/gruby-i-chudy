@@ -129,20 +129,32 @@ func begin_attack() -> void:
 	if is_attacking or is_attack_on_cd:
 		return
 
+	if not is_instance_valid(player):
+		return
+
+	var target := player.global_position
+
+	# Lock the attack direction before the windup.
+	if not hit_box.global_position.is_equal_approx(target):
+		hit_box.look_at(target)
+
 	is_attacking = true
-	await get_tree().create_timer(ATTACK_DELAY).timeout	
-	
+
+	await get_tree().create_timer(ATTACK_DELAY).timeout
+
 	hit_box.collision.set_deferred("disabled", false)
-	hit_box.collision.debug_color = Color.RED
+	hit_box.play_attack_effect(attack_timer.wait_time)
+	#hit_box.collision.debug_color = Color.RED
 	attack_timer.start()
 
-
-## Cancels the current attack and disables the attack hitbox.
+## Ends the current attack and starts the attack cooldown.
 func stop_attack() -> void:
 	print("stop_attack")
 	print_stack()
 	attack_timer.stop()
+
 	hit_box.collision.set_deferred("disabled", true)
+	hit_box.stop_attack_effect()
 	hit_box.collision.debug_color = Color(0, 0.6, 0.69, 0.41)
 	is_attacking = false
 	is_attack_on_cd = true
